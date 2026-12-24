@@ -1,0 +1,175 @@
+# Ogango Labs website roadmap
+
+Prepared 24 December 2026. This covers Phase 1 (Launch) of the specification in detail, and Phases 2 and 3 in outline. There are no dates: each milestone ends when its check passes.
+
+## Sources, in order of authority
+
+1. Visual questions: [DESIGN.md](../ogango-labs-design-handoff/DESIGN.md), with `reference/` for sizes and `screens/` for the target look.
+2. What to build: the [website specification](https://claude.ai/artifact/QQvmRaZseWguq8XH5LzU9b).
+3. Logo use: the [brand kit README](../ogango-labs-brand-kit/README.md).
+
+The specification still lists older colours, older typefaces and an open palette question. The design handoff settles all three: light by default with a dark option, Montserrat and Geist, Canopy `#0E3A2E`.
+
+## Decisions needed
+
+| #   | Question                                                                                                                                              | Recommendation                                                                                                                                     | Needed by   |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 1   | How does a published change reach the live site?                                                                                                      | Static site, rebuilt when an article is published. See below.                                                                                      | Milestone 2 |
+| 2   | Pay for hosting at launch?                                                                                                                            | Start free and watch usage. Upgrade before sharing an article widely.                                                                              | Milestone 7 |
+| 3   | How is a series article titled in lists? The design shows "TileCNN, part 2: a tiling strategy" in lists, but "A tiling strategy" on the article page. | Store the short title. Build the list title from series, part number and title, and keep the capital letter: "TileCNN, part 2: A tiling strategy". | Milestone 2 |
+| 4   | Articles per page? The sample shows 5 of 6.                                                                                                           | 10                                                                                                                                                 | Milestone 4 |
+
+### Decision 1: publishing and Netlify's credits
+
+The specification asks for a static site, a free host, and changes that are live immediately. Those three conflict:
+
+- A static site must rebuild after each change, so a change appears after the build, not at once.
+- Netlify's free plan gives 300 credits a month. Each production deploy costs 15, so 20 deploys would use them all.
+- Traffic uses the same credits: 20 per GB, plus 2 per 10,000 requests.
+- When credits run out, Netlify takes the site offline until the next billing cycle.
+
+**Recommended:** stay static. Trigger a rebuild only for changes readers can see, make small corrections in batches, and check work on deploy previews, which cost no credits.
+
+**Alternative:** render pages on request and cache them, clearing the cache when Sanity publishes. Changes appear almost at once and use no deploy credits. The cost is more moving parts, and pages missing from the cache depend on Sanity being up.
+
+## Issues found in the handoff
+
+| Issue                                                                                                                                                                          | Plan                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| In the light theme, the focus outline (`#A84300`) on Canopy has 2.08:1 contrast. That is below the 3:1 minimum and fails the handoff's own "focus is visible on Canopy" check. | Use `--on-field-link` (5.19:1) for focus on Canopy fields.                |
+| Click-to-edit preview in Sanity needs server rendering. The public site is static.                                                                                             | Add separate server-rendered preview routes. Public pages stay static.    |
+| Share images cannot read CSS variables, and the board drawings depend on them.                                                                                                 | Replace the variables with the Canopy colours at build time.              |
+| The specification reserves Resources and IP-core content types; DESIGN.md does not mention them.                                                                               | Define both schemas now and keep them hidden in the Studio.               |
+| `ogango.css` is scoped to `.ol-page`, and the reference pages set the theme there. The site sets it on `<html>`.                                                               | Works as written. Set `data-theme` on `<html>` only, never on `.ol-page`. |
+
+## Stack
+
+One repository and one package: Astro with the Sanity Studio embedded at `/studio`.
+
+| Part               | Choice                                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime            | Node 24. The Studio's code-block plugin needs 24.11 or later.                                                                     |
+| Site               | Astro 7, TypeScript 6 (Astro's checker does not accept 7 yet). `@astrojs/netlify` is added in Milestone 6 for the preview routes. |
+| Content            | Sanity 7 with `@sanity/astro`, `astro-portabletext`, `@sanity/code-input`                                                         |
+| Code blocks        | Shiki, with a theme built from the design tokens                                                                                  |
+| Share images       | Satori and resvg, at build time                                                                                                   |
+| Search and filters | Plain browser script over the article list. No search service.                                                                    |
+| Tests              | Playwright for screenshots and behaviour, axe for accessibility                                                                   |
+
+React is installed because the Studio needs it. Public pages must not load it.
+
+## Folder structure
+
+```text
+ogangolabs-site/
+├── docs/                      Roadmap and later project notes
+├── ogango-labs-brand-kit/     Source material, not deployed
+├── ogango-labs-design-handoff/  Source material, not deployed
+├── public/                    Favicon and app icons, served unchanged
+├── sanity/
+│   ├── schemas/
+│   │   ├── documents/         article, series, tag, hardware, siteSettings
+│   │   ├── objects/           keyResult, download, figure, video, chart, table
+│   │   └── reserved/          resource, ipCore (hidden until Phase 3)
+│   └── structure/             Studio sidebar and preview setup
+├── src/
+│   ├── assets/
+│   │   ├── art/               Hero, contour field, five boards (inlined)
+│   │   ├── brand/             Logo for the header, footer and share images
+│   │   └── fonts/             Self-hosted woff2 files
+│   ├── components/
+│   │   ├── layout/            SiteHeader, SiteFooter, AnnouncementStrip, ThemeButton
+│   │   ├── home/              Hero, LatestArticle
+│   │   ├── log/               LogRow, KeyResult, BoardArt, FilterChips, Pagination
+│   │   ├── article/           Contents, SeriesNav, Downloads, Comments, SubscribePrompt
+│   │   └── portable-text/     CodeBlock, Figure, VideoEmbed, ResultChart, SpecTable
+│   ├── layouts/               Base page and Canopy-header page
+│   ├── lib/                   Dates, titles, filter logic, share images
+│   │   └── sanity/            Client, queries, types
+│   ├── pages/                 One file per route, plus RSS and 404
+│   ├── scripts/               Browser code: theme, menu, filters, copy button
+│   └── styles/                ogango.css (tokens and layout), fonts
+└── tests/                     Screenshot, behaviour and accessibility tests
+```
+
+The root also holds the configuration files. `sanity.config.ts` and `.env.example` join them in Milestone 2.
+
+## Phase 1: Launch
+
+### Milestone 0: Foundations
+
+- [x] Install Node 24 and start the Git repository.
+- [x] Set up Astro, TypeScript, formatting and the test runner.
+- [ ] Make the first commit, then connect GitHub and Netlify.
+- **Check:** an empty page builds locally and on a Netlify deploy preview.
+
+### Milestone 1: Design base
+
+- Tokens, self-hosted fonts, base layout, header with phone menu, footer, 404.
+- Theme button and the script that prevents a flash of the wrong theme.
+- Inline artwork, with each board defined once per page and reused.
+- **Check:** 404 matches its screenshot, and the shared header and footer match at 1440 and 390 in both themes. The menu works by keyboard. Focus is visible on Canopy.
+
+### Milestone 2: Content model
+
+- Sanity project, schemas, validation (summary and key result required) and Studio at `/studio`.
+- Typed queries. Sample content in a separate `development` dataset, so it cannot reach production.
+- **Check:** a complete article can be written in the Studio without touching code, and an incomplete one cannot be published.
+
+### Milestone 3: Article page
+
+The core of the site, so it comes before the lists.
+
+- Canopy header, contents list, all body blocks, downloads, series links, subscribe prompt.
+- **Check:** matches the light and dark screenshots. Also works with no series, no video, no downloads and unusual section names.
+
+### Milestone 4: Lists and browsing
+
+- LogRow, articles page with search, both filters, page links and URL state.
+- Tag, hardware and series pages.
+- **Check:** filter counts, clearing, empty results and shared URLs are covered by tests. The article list is still readable with JavaScript off.
+
+### Milestone 5: Home, About, Subscribe
+
+- Hero in both states, statement, five latest articles, optional announcement strip.
+- About and the Buttondown form, including error and success states.
+- **Check:** home works with zero, one and many articles. A test address reaches Buttondown.
+
+### Milestone 6: Services and sharing
+
+- Giscus with matching light and dark themes, Plausible, RSS, sitemap, page metadata, share images.
+- Publish trigger from Sanity, plus the draft preview routes with click-to-edit.
+- **Check:** publishing in the Studio updates the site, drafts never appear publicly, and a shared link shows the right image.
+
+### Milestone 7: Launch
+
+- Replace all sample content, then connect ogangolabs.com.
+- Run the full "Done when" list from DESIGN.md: screenshots in both themes, no sideways scroll at 360px, Lighthouse accessibility 100 on home and article.
+- **Check:** the site is live with the first real article published.
+
+Milestones 3, 4 and 5 depend on 1 and 2.
+
+## What only Obed can provide
+
+- Accounts: GitHub, Sanity, Netlify, Buttondown, Plausible, and access to the domain's DNS
+- A public GitHub repository with Discussions enabled, for comments
+- Real GitHub, YouTube and LinkedIn addresses, and a contact email
+- The About story, portrait and bench photographs
+- One finished article with a measured key result. This is likely to decide the launch date, so it is worth starting now.
+- Approval of the new interface copy
+
+## Monthly cost at launch
+
+| Service    | Expected | Note                                                                    |
+| ---------- | -------- | ----------------------------------------------------------------------- |
+| Sanity     | $0       | The free plan allows public datasets only                               |
+| Netlify    | $0       | See Decision 1                                                          |
+| Giscus     | $0       |                                                                         |
+| Buttondown | $0       | First 100 subscribers. Confirm whether the free plan can email from RSS |
+| Plausible  | About $9 | Up to 10,000 page views, from third-party sources. Confirm at sign-up   |
+
+## Later phases
+
+**Phase 2, Grow** (once publishing is regular): turn on newsletter sends, refine search using what readers look for, review analytics.
+
+**Phase 3, Expand** (if Obed pursues IP-core distribution): show the reserved Resources and IP-core types, and add a Results page that collects key results across builds.

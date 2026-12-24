@@ -1,0 +1,14 @@
+dist/
+.astro/
+.netlify/
+package-lock.json
+test-results/
+playwright-report/
+
+# Design source material: keep exactly as delivered
+ogango-labs-brand-kit/
+ogango-labs-design-handoff/
+src/assets/art/
+src/assets/brand/
+src/styles/ogango.css
+public/
