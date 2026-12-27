@@ -28,6 +28,7 @@ Your work is saved as a draft while you type. Drafts are private, but treat any 
 
 - **Key result:** put the number in _value_ and the unit in _unit_, for example `14` and `ms`. For `3.2×`, put everything in _value_.
 - **Series:** create the series first. In the article title, leave out the series name and part number, because lists add them: "TileCNN, part 2: A tiling strategy".
+- **Sharing:** each article gets its own picture for LinkedIn and other sites, made from the title, key result and first board. Titles under 45 characters look best. See it at `/share/articles/` followed by the page address and `.png`.
 - **Page address:** do not change it after publishing, because old links would stop working.
 - **Diagrams:** upload an SVG. To make it follow the light and dark themes, use the site's colours in it, such as `var(--text)`, `var(--muted)`, `var(--panel)`, `var(--line-strong)` and `var(--accent)`. `sanity/sample/tile-round-trip.svg` is an example.
 - **Site settings:** the announcement strip, your About story and portrait, your links, contact email and newsletter. See the [Sanity guide](SANITY.md#site-settings).

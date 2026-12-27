@@ -1,17 +1,10 @@
 ---
 // The first use on a page defines the drawing; later uses refer to it.
-import jetson from '../../assets/art/board-jetson.svg?raw';
-import pico from '../../assets/art/board-pico.svg?raw';
-import pynq from '../../assets/art/board-pynq.svg?raw';
-import stm32 from '../../assets/art/board-stm32.svg?raw';
-import zcu104 from '../../assets/art/board-zcu104.svg?raw';
-import { fetchText } from '../../lib/fetch-text';
-
-const drawings = { jetson, pico, pynq, stm32, zcu104 };
+import { boardDrawing, type BuiltIn } from '../../lib/boards';
 
 interface Props {
   /** One of the built-in drawings. */
-  board?: keyof typeof drawings | null;
+  board?: BuiltIn | null;
   /** Or the address of an SVG uploaded in the Studio. */
   custom?: string | null;
 }
@@ -23,7 +16,7 @@ const defined = (Astro.locals.boards ??= new Set());
 const isFirst = !defined.has(id);
 defined.add(id);
 
-const source = board ? drawings[board] : custom ? await fetchText(custom) : '';
+const source = await boardDrawing(board, custom);
 const match = source.match(/<svg[^>]*?viewBox="([^"]+)"[^>]*>(.*)<\/svg>/s);
 if (source && !match)
   console.warn(

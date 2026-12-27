@@ -148,8 +148,10 @@ The core of the site, so it comes before the lists.
 
 ### Milestone 6: Services and sharing
 
-- Giscus with matching light and dark themes, Plausible, RSS, sitemap, page metadata, share images.
-- Publish trigger from Sanity, plus the draft preview routes with click-to-edit.
+- [x] RSS, sitemap, page metadata, share images. Their addresses follow the main domain set in Netlify.
+- [ ] Giscus with matching light and dark themes.
+- [ ] Plausible.
+- [ ] Publish trigger from Sanity, plus the draft preview routes with click-to-edit.
 - **Check:** publishing in the Studio updates the site, drafts never appear publicly, and a shared link shows the right image.
 
 ### Milestone 7: Launch

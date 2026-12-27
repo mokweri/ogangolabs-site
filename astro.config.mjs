@@ -1,10 +1,12 @@
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import sanity from '@sanity/astro';
 import { defineConfig } from 'astro/config';
 import { dataset, projectId } from './sanity/project';
 
 export default defineConfig({
-  site: 'https://ogangolabs.com',
+  // Netlify provides the main address: ogangolabs.com once the domain is connected.
+  site: process.env.URL || 'https://ogangolabs.com',
   // Addresses without a slash at the end, such as /articles/my-build.
   trailingSlash: 'never',
   build: { format: 'file' },
@@ -18,5 +20,7 @@ export default defineConfig({
     }),
     // Needed by the Studio only. Public pages must not load it.
     react(),
+    // /tags repeats the page of the most used tag.
+    sitemap({ filter: (page) => !/\/(studio|tags)$/.test(page) }),
   ],
 });

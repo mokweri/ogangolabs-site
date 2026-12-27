@@ -171,6 +171,16 @@ npm ci
 
 The folders are explained in the [roadmap](ROADMAP.md#folder-structure).
 
+### Addresses the site makes by itself
+
+| Address                             | Purpose                                         |
+| ----------------------------------- | ----------------------------------------------- |
+| `/rss.xml`                          | The feed that readers and Buttondown can follow |
+| `/sitemap-index.xml`, `/robots.txt` | For search engines                              |
+| `/share/….png`                      | The picture shown when a page is shared         |
+
+They use the main domain set in Netlify, so they switch to ogangolabs.com once it is connected and the site is built again.
+
 ### Connecting Netlify again
 
 This is needed only if the Netlify project is ever deleted. In Netlify, add a new project from an existing GitHub repository, choose `mokweri/ogangolabs-site`, and deploy without changing the build settings.
