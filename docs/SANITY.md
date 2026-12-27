@@ -41,8 +41,8 @@ The Studio opens only at addresses the project allows. Sanity calls these CORS o
 | -------------------------------- | ----------------------------------- |
 | `http://localhost:4321`          | Your computer                       |
 | `http://localhost:3333`          | Sanity's own default, not used here |
-| `https://ogangolabs.netlify.app` | The live site today                 |
-| `https://ogangolabs.com`         | The live site after launch          |
+| `https://ogangolabs.netlify.app` | The live site’s Netlify address     |
+| `https://ogangolabs.com`         | The live site                       |
 
 ## How content is organised
 
@@ -89,6 +89,31 @@ Everything here is optional. The site adapts to what is filled in.
 | Contact email             | About links to your LinkedIn instead. The address is public once filled in.  |
 | GitHub, YouTube, LinkedIn | The addresses in `src/lib/site.ts` are used                                  |
 | Buttondown username       | The Subscribe page says that sign-up opens soon, instead of showing the form |
+
+## Automatic updates
+
+When you publish, Sanity calls a private Netlify address, called a build hook, and Netlify rebuilds the site. Set it up once, in two places.
+
+**1. In Netlify, create the build hook.** Open the project, then **Project configuration**, **Developer settings**, **Continuous deployment**, **Build hooks**. Add one named `Sanity publish` for the `main` branch, and copy its address.
+
+Treat that address like a password: anyone who has it can use up your credits. Do not put it in this folder.
+
+**2. In Sanity, create the webhook.** Open the [project](https://www.sanity.io/manage/project/9oe68f3f), then **API**, **Webhooks**, and create one with these values. Leave everything else as it is.
+
+| Field       | Value                                            |
+| ----------- | ------------------------------------------------ |
+| Name        | `Rebuild the site`                               |
+| URL         | The address you copied                           |
+| Dataset     | `production`                                     |
+| Trigger on  | Create, Update and Delete                        |
+| Filter      | `_type in ["article", "series", "siteSettings"]` |
+| Projection  | `{_id}`                                          |
+| HTTP method | POST                                             |
+| Drafts      | Off                                              |
+
+The dataset and filter matter. Without them, practice work, tags and boards would also use up credits.
+
+**To pause it**, for example while adding many articles, disable the webhook in Sanity. Enable it again before the last publish.
 
 ## Back up your articles
 
@@ -151,14 +176,14 @@ To add a code language, add a line to the list at the top of `sanity/schemas/obj
 
 ## If something goes wrong
 
-| Problem                                     | What to do                                                                                                                                                        |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The Studio asks you to add a CORS origin    | Check the address. On your computer it must be `http://localhost:4321`. If it shows another number, another copy is running: stop it and run `npm run dev` again. |
-| Publish is not available                    | Something required is missing. The Studio marks the field.                                                                                                        |
-| "You must login first" in the terminal      | Run `npx sanity login` and choose GitHub.                                                                                                                         |
-| A published article is not on the live site | Check that you wrote it in the live Studio, not the practice one. Then see [when it appears](WRITING.md#when-does-a-real-article-appear-on-the-site).             |
-| The practice content is a mess              | Run `npm run seed`.                                                                                                                                               |
-| You deleted or broke an article             | Look in its history in the Studio, or restore a backup.                                                                                                           |
+| Problem                                     | What to do                                                                                                                                                                                            |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Studio asks you to add a CORS origin    | Check the address. On your computer it must be `http://localhost:4321`. If it shows another number, another copy is running: stop it and run `npm run dev` again.                                     |
+| Publish is not available                    | Something required is missing. The Studio marks the field.                                                                                                                                            |
+| "You must login first" in the terminal      | Run `npx sanity login` and choose GitHub.                                                                                                                                                             |
+| A published article is not on the live site | Wait two minutes and check that you wrote it in the real Studio. Then look at **Deploys** in Netlify. If no build started, run `npx sanity hooks logs` in the project folder to see what Sanity sent. |
+| The practice content is a mess              | Run `npm run seed`.                                                                                                                                                                                   |
+| You deleted or broke an article             | Look in its history in the Studio, or restore a backup.                                                                                                                                               |
 
 ## How it was set up
 

@@ -12,7 +12,7 @@ So to update the live site, you push to `main`. There is no server to look after
 
 | What                     | Where                                         |
 | ------------------------ | --------------------------------------------- |
-| Live site                | https://ogangolabs.netlify.app                |
+| Live site                | https://ogangolabs.com                        |
 | Code                     | https://github.com/mokweri/ogangolabs-site    |
 | Builds and hosting       | https://app.netlify.com                       |
 | Content and its settings | https://www.sanity.io/manage/project/9oe68f3f |
@@ -179,7 +179,7 @@ The folders are explained in the [roadmap](ROADMAP.md#folder-structure).
 | `/sitemap-index.xml`, `/robots.txt` | For search engines                              |
 | `/share/….png`                      | The picture shown when a page is shared         |
 
-They use the main domain set in Netlify, so they switch to ogangolabs.com once it is connected and the site is built again.
+They use the main domain set in Netlify, which is ogangolabs.com.
 
 ### Connecting Netlify again
 

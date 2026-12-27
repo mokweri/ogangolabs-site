@@ -7,7 +7,7 @@ Articles are written in the Studio, a set of forms in your browser. You never ne
 | Place    | Address                                                   | What it changes                                      |
 | -------- | --------------------------------------------------------- | ---------------------------------------------------- |
 | Practice | http://localhost:4321/studio, after running `npm run dev` | Sample content on no public page. Try anything here. |
-| Real     | https://ogangolabs.netlify.app/studio                     | The live site's content                              |
+| Real     | https://ogangolabs.com/studio                             | The live site's content                              |
 
 The name at the top shows where you are. Practice says **Ogango Labs (sample content)**.
 
@@ -43,7 +43,12 @@ That sample shows every kind of block. Reload the page after each publish. Your 
 
 ## When does a real article appear on the site?
 
-Until Milestone 6, publishing does not update the live site by itself. The article appears the next time the site is built. To build it yourself, open **Deploys** in Netlify and trigger a deploy, which uses 15 credits.
+A minute or two after you press **Publish** in the real Studio. Publishing, changing, unpublishing or deleting an article, a series or the site settings makes the site rebuild by itself. This works once the link described in the [Sanity guide](SANITY.md#automatic-updates) is set up.
+
+Each rebuild uses 15 of the 300 free Netlify credits you get each month, and the site goes offline if they run out. So:
+
+- Read your article through before publishing, and make several small corrections in one go.
+- Changes to tags and boards do not start a rebuild. They appear with the next article, so publish them first.
 
 ## Reset the practice content
 

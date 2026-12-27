@@ -152,12 +152,14 @@ The core of the site, so it comes before the lists.
 - [x] RSS, sitemap, page metadata, share images. Their addresses follow the main domain set in Netlify.
 - [ ] Giscus with matching light and dark themes.
 - [ ] Plausible.
-- [ ] Publish trigger from Sanity, plus the draft preview routes with click-to-edit.
+- [ ] Publish trigger from Sanity. The steps are in [SANITY.md](SANITY.md#automatic-updates); Obed creates the link, then it is tested.
+- [ ] Draft preview routes with click-to-edit.
 - **Check:** publishing in the Studio updates the site, drafts never appear publicly, and a shared link shows the right image.
 
 ### Milestone 7: Launch
 
-- Replace all sample content, then connect ogangolabs.com.
+- [x] Connect ogangolabs.com.
+- Replace all sample content.
 - Remove the `noindex` tag, which hides the site from search engines until launch.
 - Run the full "Done when" list from DESIGN.md: screenshots in both themes, no sideways scroll at 360px, Lighthouse accessibility 100 on home and article.
 - **Check:** the site is live with the first real article published.
