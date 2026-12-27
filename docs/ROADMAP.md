@@ -78,9 +78,10 @@ ogangolabs-site/
 │   │   ├── brand/             Logo for the header, footer and share images
 │   │   └── fonts/             Self-hosted woff2 files
 │   ├── components/
-│   │   ├── layout/            SiteHeader, SiteFooter, AnnouncementStrip, ThemeButton
+│   │   ├── art/               BoardArt
+│   │   ├── layout/            SiteHeader, SiteFooter, CanopyBand, AnnouncementStrip
 │   │   ├── home/              Hero, LatestArticle
-│   │   ├── log/               LogRow, KeyResult, BoardArt, FilterChips, Pagination
+│   │   ├── log/               LogRow, KeyResult, FilterChips, Pagination
 │   │   ├── article/           Contents, SeriesNav, Downloads, Comments, SubscribePrompt
 │   │   └── portable-text/     CodeBlock, Figure, VideoEmbed, ResultChart, SpecTable
 │   ├── layouts/               Base page and Canopy-header page
@@ -106,9 +107,9 @@ The root also holds the configuration files. `sanity.config.ts` and `.env.exampl
 
 ### Milestone 1: Design base
 
-- Tokens, self-hosted fonts, base layout, header with phone menu, footer, 404.
-- Theme button and the script that prevents a flash of the wrong theme.
-- Inline artwork, with each board defined once per page and reused.
+- [x] Tokens, self-hosted fonts, base layout, header with phone menu, footer, 404.
+- [x] Theme button and the script that prevents a flash of the wrong theme.
+- [x] Inline artwork, with each board defined once per page and reused.
 - **Check:** 404 matches its screenshot, and the shared header and footer match at 1440 and 390 in both themes. The menu works by keyboard. Focus is visible on Canopy.
 
 ### Milestone 2: Content model

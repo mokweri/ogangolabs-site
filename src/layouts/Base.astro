@@ -1,0 +1,62 @@
+---
+import '../styles/fonts.css';
+import '../styles/ogango.css';
+import '../styles/site.css';
+import geist from '../assets/fonts/geist-latin.woff2?url';
+import montserrat from '../assets/fonts/montserrat-latin.woff2?url';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import SiteHeader, {
+  type Props as HeaderProps,
+} from '../components/layout/SiteHeader.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  /** Leave out on the home page, which uses the site name alone. */
+  title?: string;
+  description?: string;
+  current?: HeaderProps['current'];
+}
+
+const { title, description = site.tagline, current } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.name}` : site.name}</title>
+    <meta name="description" content={description} />
+    {/* Remove at launch (Milestone 7). */}
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0E3A2E" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      href={montserrat}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+    {/* Runs before anything is drawn, so a saved dark theme never flashes light. */}
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div class="ol-page">
+      <SiteHeader current={current} />
+      <main>
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

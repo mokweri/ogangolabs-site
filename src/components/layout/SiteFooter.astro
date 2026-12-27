@@ -1,0 +1,89 @@
+---
+import Logo from '../../assets/brand/logo-inline.svg';
+import { site, social } from '../../lib/site';
+
+const community = social.filter(({ url }) => url);
+---
+
+<footer class="ol-part">
+  <div class="wrap inner">
+    <div class="about">
+      <div class="logo-box">
+        <Logo />
+      </div>
+      <div class="tagline">{site.tagline}</div>
+      <div class="place">{site.place}</div>
+    </div>
+    <div class="columns">
+      <nav aria-label="Community">
+        {community.map(({ label, url }) => (
+          <a href={url}>{label}</a>
+        ))}
+      </nav>
+      <nav aria-label="Site">
+        <a href="/subscribe">Subscribe</a>
+        <a href="/about">About</a>
+        <a href="/rss.xml">RSS feed</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .inner {
+    padding-block: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px 64px;
+  }
+  .about {
+    flex: 1 1 320px;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .logo-box {
+    margin-bottom: 8px;
+    color: var(--logo);
+  }
+  .logo-box :global(svg) {
+    display: block;
+    width: auto;
+    height: 42px;
+  }
+  .tagline {
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .place {
+    margin-top: 16px;
+    color: var(--muted);
+  }
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 72px;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+// The first use on a page defines the drawing; later uses refer to it.
+import jetson from '../../assets/art/board-jetson.svg?raw';
+import pico from '../../assets/art/board-pico.svg?raw';
+import pynq from '../../assets/art/board-pynq.svg?raw';
+import stm32 from '../../assets/art/board-stm32.svg?raw';
+import zcu104 from '../../assets/art/board-zcu104.svg?raw';
+
+const drawings = { jetson, pico, pynq, stm32, zcu104 };
+
+interface Props {
+  board: keyof typeof drawings;
+}
+
+const { board } = Astro.props;
+const [, viewBox, paths] = drawings[board].match(
+  /viewBox="([^"]+)"[^>]*>(.*)<\/svg>/s,
+)!;
+const [x, y, width, height] = viewBox.split(' ');
+
+const defined = (Astro.locals.boards ??= new Set());
+const isFirst = !defined.has(board);
+defined.add(board);
+---
+
+<svg viewBox={viewBox} stroke-linejoin="round" aria-hidden="true">
+  {isFirst && (
+    <symbol id={`board-${board}`} viewBox={viewBox} set:html={paths} />
+  )}
+  <use href={`#board-${board}`} x={x} y={y} width={width} height={height}></use>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

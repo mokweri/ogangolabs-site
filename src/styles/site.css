@@ -1,0 +1,33 @@
+/* Additions to ogango.css, which stays as the designer delivered it. */
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+/* The light theme's focus colour is too dark to see on Canopy (2.1:1), so use the Canopy link colour. */
+.ol-page :is(.band, .hero-id, .dispatch) :focus-visible {
+  outline-color: var(--on-field-link);
+}
+
+.ol-page a.text:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Board drawings on a Canopy field */
+.art-on-field {
+  --art-line: #c5d3c9;
+  --art-top: #17493b;
+  --art-left: #0c3026;
+  --art-right: #0a2a21;
+  --art-pcb: #124235;
+  --art-dark: #08231b;
+  --art-trace: #5e9a7f;
+}

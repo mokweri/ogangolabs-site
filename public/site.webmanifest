@@ -1,0 +1,13 @@
+{
+  "name": "Ogango Labs",
+  "short_name": "Ogango Labs",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F7F8F4",
+  "theme_color": "#0E3A2E",
+  "icons": [
+    { "src": "/app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

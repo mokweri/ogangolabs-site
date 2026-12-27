@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found">
+  <section class="wrap">
+    <svg
+      viewBox="0 0 1184 90"
+      fill="none"
+      stroke-width="2.5"
+      aria-hidden="true"
+    >
+      <path d="M0 30H380L420 70H560"></path>
+      <circle cx="567" cy="70" r="7"></circle>
+      <circle cx="700" cy="24" r="7"></circle>
+      <path class="far" d="M707 24H860L890 54H1184"></path>
+    </svg>
+    <h1 class="h1">This trace goes nowhere.</h1>
+    <p>
+      The page you followed has moved or never existed. The build log has
+      everything that does.
+    </p>
+    <a class="text" href="/articles">
+      See all articles
+    </a>
+  </section>
+</Base>
+
+<style>
+  section {
+    padding-block: 96px 112px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 48px;
+    stroke: var(--accent);
+  }
+  .far {
+    stroke: var(--line-strong);
+  }
+  h1 {
+    font-weight: 700;
+    font-size: 54px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    margin: 18px 0 24px;
+    max-width: 52ch;
+    font-size: 19px;
+  }
+  .text {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: fit-content;
+    font-weight: 500;
+  }
+</style>
