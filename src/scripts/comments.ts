@@ -6,9 +6,20 @@ if (section) start(section);
 function start(section: HTMLElement) {
   const { page, address, repo, light, dark } = section.dataset;
   const box = section.querySelector<HTMLElement>('.giscus')!;
-  const theme = () => (currentTheme() === 'dark' ? dark! : light!);
 
-  function load() {
+  // Without a theme Giscus shows white text, so if ours cannot be loaded, use
+  // one of its own, which are called 'light' and 'dark'.
+  async function theme() {
+    const name = currentTheme();
+    const address = name === 'dark' ? dark! : light!;
+    const available = await fetch(address).then(
+      ({ ok }) => ok,
+      () => false,
+    );
+    return available ? address : name;
+  }
+
+  async function load() {
     // Giscus links a new discussion to this address.
     const backlink = document.createElement('meta');
     backlink.name = 'giscus:backlink';
@@ -31,7 +42,7 @@ function start(section: HTMLElement) {
       reactionsEnabled: '1',
       emitMetadata: '0',
       inputPosition: 'bottom',
-      theme: theme(),
+      theme: await theme(),
       lang: 'en',
     });
     section.append(script);
@@ -52,11 +63,12 @@ function start(section: HTMLElement) {
   }
 
   // Follow the theme button in the header.
-  new MutationObserver(() => {
+  new MutationObserver(async () => {
+    const setConfig = { theme: await theme() };
     box
       .querySelector('iframe')
       ?.contentWindow?.postMessage(
-        { giscus: { setConfig: { theme: theme() } } },
+        { giscus: { setConfig } },
         'https://giscus.app',
       );
   }).observe(document.documentElement, { attributeFilter: ['data-theme'] });

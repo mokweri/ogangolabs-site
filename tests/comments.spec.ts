@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 const article = '/articles/a-tiling-strategy-for-the-accelerator';
 
+const themeFile = 'https://ogangolabs.com/comments/*.css';
+
 test('comments load only near the end, with the right settings', async ({
   page,
 }) => {
@@ -18,6 +20,12 @@ test('comments load only near the end, with the right settings', async ({
         window.received = { ...document.currentScript.dataset };
         const send = frame.contentWindow.postMessage;
         frame.contentWindow.postMessage = (message) => (window.sent = message);`,
+    }),
+  );
+  await page.route(themeFile, (route) =>
+    route.fulfill({
+      body: '',
+      headers: { 'Access-Control-Allow-Origin': '*' },
     }),
   );
   await page.goto(article);
@@ -69,4 +77,23 @@ test('the comment themes use the site colours', async ({ request }) => {
     expect(css).toContain(`--color-accent-fg: ${link};`);
     expect(css).not.toContain('undefined');
   }
+});
+
+test('comments stay readable when our theme cannot be loaded', async ({
+  page,
+}) => {
+  await page.route(themeFile, (route) => route.fulfill({ status: 404 }));
+  await page.route('https://giscus.app/**', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: 'window.received = { ...document.currentScript.dataset };',
+    }),
+  );
+  await page.goto(article);
+  await page
+    .getByRole('heading', { name: 'Comments' })
+    .scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => page.evaluate(() => (window as any).received?.theme))
+    .toBe('light');
 });
