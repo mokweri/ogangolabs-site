@@ -384,6 +384,20 @@ const settings = {
   github: 'https://github.com/mokweri',
   youtube: 'https://www.youtube.com/@EmbedSystems',
   linkedin: 'https://www.linkedin.com/in/obed-mogaka-23477a6a/',
+  contactEmail: 'hello@example.com',
+  newsletter: 'ogango-labs-sample-not-real',
+  portrait: await upload(
+    'ogango-labs-brand-kit/social/avatar-1000.png',
+    'image',
+  ),
+  story: [
+    block(
+      'Sample text. This is where your story goes, in two or three paragraphs.',
+    ),
+    block(
+      'Sample text. How you got from Ogango to FPGA work, and why you started the lab.',
+    ),
+  ],
 };
 
 const documents: IdentifiedSanityDocumentStub[] = [

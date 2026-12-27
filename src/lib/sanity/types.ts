@@ -194,10 +194,52 @@ export type SiteSettings = {
     linkText?: string;
     url?: string;
   };
+  portrait?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: 'image';
+  };
+  story?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: 'span';
+      _key: string;
+    }>;
+    style?: 'normal';
+    listItem?: never;
+    markDefs?: Array<{
+      href?: string;
+      _type: 'link';
+      _key: string;
+    }>;
+    level?: number;
+    _type: 'block';
+    _key: string;
+  }>;
   github?: string;
   youtube?: string;
   linkedin?: string;
+  newsletter?: string;
   contactEmail?: string;
+};
+
+export type SanityImageCrop = {
+  _type: 'sanity.imageCrop';
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: 'sanity.imageHotspot';
+  x: number;
+  y: number;
+  height: number;
+  width: number;
 };
 
 export type Hardware = {
@@ -298,22 +340,6 @@ export type Series = {
     _type: 'upcomingPart';
     _key: string;
   }>;
-};
-
-export type SanityImageCrop = {
-  _type: 'sanity.imageCrop';
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: 'sanity.imageHotspot';
-  x: number;
-  y: number;
-  height: number;
-  width: number;
 };
 
 export type SanityReleaseMetadata = {
@@ -476,6 +502,8 @@ export type AllSanitySchemaTypes =
   | ArticleReference
   | Body
   | SiteSettings
+  | SanityImageCrop
+  | SanityImageHotspot
   | Hardware
   | Tag
   | HardwareReference
@@ -483,8 +511,6 @@ export type AllSanitySchemaTypes =
   | SeriesReference
   | Article
   | Series
-  | SanityImageCrop
-  | SanityImageHotspot
   | SanityReleaseMetadata
   | SystemRelease
   | Code
@@ -670,28 +696,45 @@ export type ArticlesQueryResult = Array<{
 
 // Source: src/lib/sanity/queries.ts
 // Variable: siteSettingsQuery
-// Query: *[_id == "siteSettings"][0] {    announcement,    github,    youtube,    linkedin,    contactEmail  }
-export type SiteSettingsQueryResult =
-  | {
-      announcement: null;
-      github: null;
-      youtube: null;
-      linkedin: null;
-      contactEmail: null;
-    }
-  | {
-      announcement: {
-        label?: string;
-        text?: string;
-        linkText?: string;
-        url?: string;
-      } | null;
-      github: string | null;
-      youtube: string | null;
-      linkedin: string | null;
-      contactEmail: string | null;
-    }
-  | null;
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0] {    announcement,    github,    youtube,    linkedin,    contactEmail,    newsletter,    portrait,    story  }
+export type SiteSettingsQueryResult = {
+  announcement: {
+    label?: string;
+    text?: string;
+    linkText?: string;
+    url?: string;
+  } | null;
+  github: string | null;
+  youtube: string | null;
+  linkedin: string | null;
+  contactEmail: string | null;
+  newsletter: string | null;
+  portrait: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: 'image';
+  } | null;
+  story: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: 'span';
+      _key: string;
+    }>;
+    style?: 'normal';
+    listItem?: never;
+    markDefs?: Array<{
+      href?: string;
+      _type: 'link';
+      _key: string;
+    }>;
+    level?: number;
+    _type: 'block';
+    _key: string;
+  }> | null;
+} | null;
 
 // Source: src/lib/sanity/queries.ts
 // Variable: tagsQuery
@@ -756,7 +799,7 @@ declare global {
   interface SanityQueries {
     '\n  *[_type == "article"] | order(publishedAt desc) {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    summary,\n    keyResult { value, unit, caption },\n    partNumber,\n    series-> { title, "slug": slug.current },\n    hardware[]-> {\n      name,\n      "slug": slug.current,\n      drawing,\n      "customDrawing": customDrawing.asset->url\n    },\n    tags[]-> { name, "slug": slug.current }\n  }\n': ArticleListQueryResult;
     '\n  *[_type == "article"] {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    summary,\n    keyResult { value, unit, caption },\n    partNumber,\n    series-> {\n      title,\n      "slug": slug.current,\n      plannedParts,\n      upcomingParts[] { partNumber, title },\n      "parts": *[_type == "article" && series._ref == ^._id] | order(partNumber asc) {\n        partNumber,\n        title,\n        "slug": slug.current\n      }\n    },\n    hardware[]-> { name, "slug": slug.current },\n    tags[]-> { name, "slug": slug.current },\n    body[] {\n      ...,\n      _type == "block" => {\n        markDefs[] {\n          ...,\n          _type == "articleLink" => { "slug": article->slug.current }\n        }\n      },\n      _type == "figure" => { "dimensions": asset->metadata.dimensions { width, height } },\n      _type == "diagram" => { "url": file.asset->url }\n    },\n    video,\n    downloads[] {\n      _key,\n      label,\n      kind,\n      "url": file.asset->url,\n      "size": file.asset->size\n    }\n  }\n': ArticlesQueryResult;
-    '\n  *[_id == "siteSettings"][0] {\n    announcement,\n    github,\n    youtube,\n    linkedin,\n    contactEmail\n  }\n': SiteSettingsQueryResult;
+    '\n  *[_type == "siteSettings" && _id == "siteSettings"][0] {\n    announcement,\n    github,\n    youtube,\n    linkedin,\n    contactEmail,\n    newsletter,\n    portrait,\n    story\n  }\n': SiteSettingsQueryResult;
     '\n  *[_type == "tag"] | order(name asc) { name, "slug": slug.current, description }\n': TagsQueryResult;
     '\n  *[_type == "hardware"] | order(name asc) {\n    name,\n    "slug": slug.current,\n    description,\n    drawing,\n    "customDrawing": customDrawing.asset->url\n  }\n': HardwareQueryResult;
     '\n  *[_type == "series"] {\n    title,\n    "slug": slug.current,\n    description,\n    status,\n    plannedParts,\n    upcomingParts[] { partNumber, title },\n    "parts": *[_type == "article" && series._ref == ^._id] | order(partNumber asc) {\n      partNumber,\n      title,\n      "slug": slug.current,\n      publishedAt,\n      summary,\n      keyResult { value, unit, caption },\n      hardware[]-> { name }\n    }\n  }\n': SeriesQueryResult;

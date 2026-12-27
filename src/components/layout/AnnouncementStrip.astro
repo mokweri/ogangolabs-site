@@ -1,0 +1,51 @@
+---
+import { getSettings } from '../../lib/sanity/settings';
+
+const { announcement } = await getSettings();
+---
+
+{announcement?.text && (
+  <aside aria-label="Announcement">
+    <div class="wrap">
+      <strong>{announcement.label}</strong>
+      <span>{announcement.text}</span>
+      {announcement.url && announcement.linkText && (
+        <a class="text" href={announcement.url}>
+          {announcement.linkText}
+        </a>
+      )}
+    </div>
+  </aside>
+)}
+
+<style>
+  aside {
+    background: var(--raised);
+    border-bottom: 1px solid var(--line);
+    font-size: 16px;
+  }
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    min-height: 44px;
+  }
+  strong {
+    font-weight: 600;
+  }
+  span {
+    color: var(--muted);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+  }
+  @container page (max-width: 860px) {
+    .wrap {
+      padding-top: 8px;
+    }
+  }
+</style>

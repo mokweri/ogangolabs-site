@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const pages = ['/', '/does-not-exist'];
+const pages = ['/', '/about', '/subscribe', '/does-not-exist'];
 
 const useDarkTheme = (page: Page) =>
   page.addInitScript(() => localStorage.setItem('theme', 'dark'));
@@ -65,16 +65,22 @@ test('a saved dark theme is set before the page is drawn', async ({ page }) => {
 });
 
 test('focus is visible on the Canopy field', async ({ page }) => {
-  await page.goto('/');
-  const link = page.locator('.band a').first();
-  await page.keyboard.press('Tab');
-  await link.focus();
-  await expect(link).toHaveCSS('outline-style', 'solid');
-  await expect(link).toHaveCSS('outline-color', 'rgb(242, 140, 75)');
+  for (const [path, selector] of [
+    ['/', '.hero-id a'],
+    ['/', '.dispatch h2 a'],
+    ['/subscribe', '#email'],
+  ]) {
+    await page.goto(path);
+    const target = page.locator(selector).first();
+    await page.keyboard.press('Tab');
+    await target.focus();
+    await expect(target).toHaveCSS('outline-style', 'solid');
+    await expect(target).toHaveCSS('outline-color', 'rgb(242, 140, 75)');
+  }
 });
 
 test('board drawings fill their frame', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/hardware/zcu104');
   const board = page.locator('svg:has(> use)').first();
   const frame = (await board.boundingBox())!;
   const drawing = (await board.locator('use').boundingBox())!;

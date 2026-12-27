@@ -30,7 +30,7 @@ Your work is saved as a draft while you type. Drafts are private, but treat any 
 - **Series:** create the series first. In the article title, leave out the series name and part number, because lists add them: "TileCNN, part 2: A tiling strategy".
 - **Page address:** do not change it after publishing, because old links would stop working.
 - **Diagrams:** upload an SVG. To make it follow the light and dark themes, use the site's colours in it, such as `var(--text)`, `var(--muted)`, `var(--panel)`, `var(--line-strong)` and `var(--accent)`. `sanity/sample/tile-round-trip.svg` is an example.
-- **Site settings:** the announcement strip, your links and your contact email.
+- **Site settings:** the announcement strip, your About story and portrait, your links, contact email and newsletter. See the [Sanity guide](SANITY.md#site-settings).
 
 ## See a practice article
 

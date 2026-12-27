@@ -1,0 +1,150 @@
+---
+import { PortableText } from 'astro-portabletext';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Base from '../layouts/Base.astro';
+import { imageUrl } from '../lib/sanity/image';
+import { getSettings } from '../lib/sanity/settings';
+
+const { portrait, story, contactEmail, youtube, linkedin } =
+  await getSettings();
+const hasPortrait = Boolean(portrait?.asset);
+---
+
+<Base
+  title="About"
+  description="Obed builds embedded systems and FPGA designs, and documents them at Ogango Labs, named after home in Kenya."
+  current="about"
+>
+  <PageHeader
+    title="Named after home."
+    text="Ogango is the place in Kenya where I grew up. Naming the lab after it is a reminder of where this journey started, and that advanced technology should be reachable from anywhere."
+  />
+  <div class="wrap page">
+    <section class="split">
+      <div>
+        {hasPortrait ? (
+          <img
+            src={imageUrl(portrait!, 720, 720)}
+            width="720"
+            height="720"
+            alt="Obed"
+          />
+        ) : (
+          <h2>I’m Obed.</h2>
+        )}
+      </div>
+      <div class="words">
+        {hasPortrait && <h2>I’m Obed.</h2>}
+        <p>
+          I build embedded systems, and FPGA design is where I go deepest. I
+          make things work, document them honestly, and teach what I learn.
+        </p>
+        {story && <PortableText value={story} />}
+      </div>
+    </section>
+    <section class="split">
+      <h2>One project, told twice</h2>
+      <div class="words">
+        <p>
+          A project becomes an article, and the article becomes one or more
+          videos. Watch to see it happen, read to go deeper.
+        </p>
+        <a class="text" href={youtube}>
+          Watch on YouTube
+        </a>
+      </div>
+    </section>
+    <section class="split">
+      <h2>What you can hold me to</h2>
+      <div class="words">
+        <p>
+          <strong>If I haven’t built it, I don’t teach it.</strong> Every lesson
+          comes from hands-on work.
+        </p>
+        <p>
+          <strong>Claims come with numbers.</strong> What I measured, not what I
+          hoped.
+        </p>
+        <p>
+          <strong>Failures and dead ends stay in.</strong> They are part of the
+          lesson.
+        </p>
+      </div>
+    </section>
+    <section class="split">
+      <h2>Say hello</h2>
+      <div class="words">
+        <p>Questions, corrections and interesting problems are all welcome.</p>
+        {contactEmail ? (
+          <a class="text email" href={`mailto:${contactEmail}`}>
+            {contactEmail}
+          </a>
+        ) : (
+          <a class="text" href={linkedin}>
+            Message me on LinkedIn
+          </a>
+        )}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: 8px 32px;
+  }
+  .split {
+    align-items: start;
+    padding-block: 28px;
+  }
+  .split + .split {
+    border-top: 1px solid var(--line);
+  }
+  @container page (max-width: 860px) {
+    .split {
+      gap: 10px;
+    }
+  }
+  h2 {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  img {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    background: var(--raised);
+  }
+  .words {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 80ch;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .words > :global(p a) {
+    color: var(--link);
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+  }
+  strong {
+    font-weight: 600;
+  }
+  .text {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: fit-content;
+    font-weight: 500;
+  }
+  .email {
+    font-size: 22px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+</style>

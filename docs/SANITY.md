@@ -78,11 +78,17 @@ Two more types, **Resource** and **IP core**, exist for a later phase and are hi
 | Result chart | Two or more bars, and how they were measured       |
 | Table        | Two to five columns                                |
 
-### Not connected yet
+### Site settings
 
-You can fill this in now, but the site does not use it until later:
+Everything here is optional. The site adapts to what is filled in.
 
-- Site settings: the home and About pages come in Milestone 5. Until then, the footer links are in `src/lib/site.ts`.
+| Field                     | While it is empty                                                            |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| Announcement              | The strip above the home page is hidden                                      |
+| Portrait and your story   | They are left out of the About page                                          |
+| Contact email             | About links to your LinkedIn instead. The address is public once filled in.  |
+| GitHub, YouTube, LinkedIn | The addresses in `src/lib/site.ts` are used                                  |
+| Buttondown username       | The Subscribe page says that sign-up opens soon, instead of showing the form |
 
 ## Back up your articles
 

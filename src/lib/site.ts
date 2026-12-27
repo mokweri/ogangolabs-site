@@ -4,12 +4,9 @@ export const site = {
   place: 'Ogango, Kisii · Sweden',
 };
 
-/** Shown in the footer in this order. A link without an address is left out. */
-export const social: { label: string; url: string }[] = [
-  { label: 'GitHub', url: 'https://github.com/mokweri' },
-  { label: 'YouTube', url: 'https://www.youtube.com/@EmbedSystems' },
-  {
-    label: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/obed-mogaka-23477a6a/',
-  },
-];
+/** Used until an address is filled in under Site settings in the Studio. */
+export const defaultLinks = {
+  github: 'https://github.com/mokweri',
+  youtube: 'https://www.youtube.com/@EmbedSystems',
+  linkedin: 'https://www.linkedin.com/in/obed-mogaka-23477a6a/',
+};

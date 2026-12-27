@@ -1,8 +1,14 @@
 ---
 import Logo from '../../assets/brand/logo-inline.svg';
-import { site, social } from '../../lib/site';
+import { site } from '../../lib/site';
+import { getSettings } from '../../lib/sanity/settings';
 
-const community = social.filter(({ url }) => url);
+const { github, youtube, linkedin } = await getSettings();
+const community = [
+  { label: 'GitHub', url: github },
+  { label: 'YouTube', url: youtube },
+  { label: 'LinkedIn', url: linkedin },
+];
 ---
 
 <footer class="ol-part">

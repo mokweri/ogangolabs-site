@@ -1,13 +1,19 @@
-import { defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const siteSettings = defineType({
   name: 'siteSettings',
   title: 'Site settings',
   type: 'document',
+  groups: [
+    { name: 'home', title: 'Announcement', default: true },
+    { name: 'about', title: 'About page' },
+    { name: 'links', title: 'Links and newsletter' },
+  ],
   fields: [
     defineField({
       name: 'announcement',
       type: 'object',
+      group: 'home',
       description:
         'The strip above the home page picture. Clear the text to hide it.',
       options: { collapsible: true, collapsed: false },
@@ -38,13 +44,63 @@ export const siteSettings = defineType({
           return true;
         }),
     }),
-    defineField({ name: 'github', title: 'GitHub address', type: 'url' }),
-    defineField({ name: 'youtube', title: 'YouTube address', type: 'url' }),
-    defineField({ name: 'linkedin', title: 'LinkedIn address', type: 'url' }),
+    defineField({
+      name: 'portrait',
+      type: 'image',
+      group: 'about',
+      description: 'A photo of you. Left out of the page while empty.',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'story',
+      title: 'Your story',
+      type: 'array',
+      group: 'about',
+      description:
+        'Two or three paragraphs: how you got from Ogango to FPGA work, and why you started the lab. Left out of the page while empty.',
+      of: [
+        defineArrayMember({
+          type: 'block',
+          styles: [{ title: 'Text', value: 'normal' }],
+          lists: [],
+        }),
+      ],
+    }),
+    defineField({
+      name: 'github',
+      title: 'GitHub address',
+      type: 'url',
+      group: 'links',
+    }),
+    defineField({
+      name: 'youtube',
+      title: 'YouTube address',
+      type: 'url',
+      group: 'links',
+    }),
+    defineField({
+      name: 'linkedin',
+      title: 'LinkedIn address',
+      type: 'url',
+      group: 'links',
+    }),
+    defineField({
+      name: 'newsletter',
+      title: 'Buttondown username',
+      type: 'string',
+      group: 'links',
+      description:
+        'The last part of your newsletter’s address: buttondown.com/USERNAME. The sign-up form appears once this is filled in.',
+      validation: (rule) =>
+        rule
+          .regex(/^[\w.-]+$/, { name: 'username' })
+          .error('Only the username, without buttondown.com or spaces.'),
+    }),
     defineField({
       name: 'contactEmail',
       title: 'Contact email',
       type: 'string',
+      group: 'about',
       description: 'Shown publicly on the About page.',
       validation: (rule) => rule.email(),
     }),

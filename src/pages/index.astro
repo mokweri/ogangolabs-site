@@ -1,66 +1,101 @@
 ---
-// Placeholder until the home page is built in Milestone 5.
-import BoardArt from '../components/art/BoardArt.astro';
-import CanopyBand from '../components/layout/CanopyBand.astro';
+import { sanityClient } from 'sanity:client';
+import Hero from '../components/home/Hero.astro';
+import AnnouncementStrip from '../components/layout/AnnouncementStrip.astro';
+import LogRow from '../components/log/LogRow.astro';
 import Base from '../layouts/Base.astro';
+import { articleListQuery } from '../lib/sanity/queries';
+
+const articles = await sanityClient.fetch(articleListQuery);
 ---
 
-<Base>
-  <CanopyBand>
-    <div class="row">
-      <div class="words">
-        <h1 class="h1">Build it. Measure it. Explain it.</h1>
-        <p>
-          Real projects in embedded systems and FPGA design, documented from
-          first idea to working hardware, so you can learn from every step.
-        </p>
-        <a href="https://github.com/mokweri">GitHub</a>
-      </div>
-      <div class="board art-on-field">
-        <BoardArt board="zcu104" />
-      </div>
+<Base description="Real projects in embedded systems and FPGA design, documented from first idea to working hardware.">
+  <AnnouncementStrip />
+  <Hero latest={articles[0]} />
+  <section class="wrap statement">
+    <div class="split">
+      <h2>Every lesson here was built first.</h2>
+      <p>
+        This is a lab that grows slowly and honestly. Every article, video, and
+        design here comes from something I actually built, tested, and measured.
+        If it helped me understand a hard problem, I share it so it can help you
+        too.
+      </p>
     </div>
-  </CanopyBand>
+  </section>
+  <section class="wrap log" aria-labelledby="log-title">
+    <div class="top">
+      <h2 id="log-title">Build log</h2>
+      {articles.length > 0 && (
+        <a class="text" href="/articles">
+          All articles
+        </a>
+      )}
+    </div>
+    {articles.slice(0, 5).map((article) => (
+      <LogRow article={article} heading="h3" />
+    ))}
+    {articles.length === 0 && (
+      <div class="none">
+        <p>
+          The first build is on the bench. It will appear here when it runs, the
+          results are measured, and the lessons are written down.
+        </p>
+        <a class="text" href="/subscribe">
+          Get an email when it is published
+        </a>
+      </div>
+    )}
+  </section>
 </Base>
 
 <style>
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
+  .statement {
     padding-block: 40px;
   }
-  .words {
-    flex: 1 1 340px;
+  .split {
+    align-items: start;
   }
-  .board {
-    flex: 0 1 360px;
-    min-width: 240px;
-  }
-  h1 {
-    font-weight: 700;
-    font-size: 54px;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+  h2 {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  p {
-    margin-top: 14px;
-    max-width: 46ch;
-    font-size: 19px;
-    color: var(--on-field-muted);
+  .split p {
+    max-width: 80ch;
+    font-size: 18px;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
-  a {
+  .log {
+    padding-bottom: 48px;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 24px;
+    margin-bottom: 8px;
+  }
+  .text {
     display: flex;
     align-items: center;
-    width: fit-content;
     min-height: 44px;
-    margin-top: 14px;
-    color: var(--on-field-link);
-    font-weight: 600;
-    text-decoration: underline 1px;
-    text-underline-offset: 5px;
+    width: fit-content;
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .none {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .none p {
+    max-width: 64ch;
+    margin-bottom: 4px;
+    font-size: 18px;
+    line-height: 1.5;
   }
 </style>

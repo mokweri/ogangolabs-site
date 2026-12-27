@@ -1,0 +1,111 @@
+---
+import art from '../../assets/art/hero.svg?raw';
+import type { ListArticle } from '../../lib/listing';
+import LatestArticle from './LatestArticle.astro';
+
+interface Props {
+  /** Left out before the first article exists. */
+  latest?: ListArticle;
+}
+
+const { latest } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-id">
+    <h1 id="hero-title">
+      <span>Build</span> it.
+      <br />
+      <span>Measure</span> it.
+      <br />
+      <span>Explain</span> it.
+    </h1>
+    <p>
+      Real projects in embedded systems and FPGA design, documented from first
+      idea to working hardware, so you can learn from every step.
+    </p>
+    <div class="links">
+      <a class="subscribe" href="/subscribe">
+        Subscribe
+      </a>
+      <a class="log" href="/articles">
+        Read the build log
+      </a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="hero-canvas" aria-hidden="true" set:html={art} />
+    {latest && <LatestArticle article={latest} />}
+  </div>
+</section>
+
+<style>
+  .hero-id {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    color: var(--on-field);
+  }
+  /* Lower than the handoff, so the next section shows on a laptop screen. */
+  @container page (min-width: 860.02px) {
+    .hero {
+      min-height: clamp(540px, 36cqw, 680px);
+    }
+    .hero-id {
+      padding: 40px 40px 40px max(40px, calc((100cqw - 1560px) / 2));
+    }
+  }
+  h1 {
+    font-weight: 700;
+    font-size: 70px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  h1 span {
+    color: var(--on-field-accent);
+  }
+  p {
+    max-width: 44ch;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--on-field-muted);
+    text-wrap: pretty;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .subscribe {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 24px;
+    background: var(--on-field-accent);
+    color: #10201a;
+  }
+  .subscribe:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .log {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--on-field-link);
+    text-decoration: underline 1px;
+    text-underline-offset: 5px;
+  }
+  .log:hover {
+    text-decoration-thickness: 2px;
+  }
+  .hero-canvas :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

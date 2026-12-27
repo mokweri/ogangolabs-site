@@ -1,0 +1,139 @@
+---
+import CanopyBand from '../components/layout/CanopyBand.astro';
+import Base from '../layouts/Base.astro';
+import { getSettings } from '../lib/sanity/settings';
+
+const { newsletter, youtube } = await getSettings();
+---
+
+<Base
+  title="Subscribe"
+  description="Get an email when a new article is published, and a newsletter now and then."
+>
+  <CanopyBand>
+    <div class="box">
+      <h1 class="h1">Know when the next build is done.</h1>
+      {newsletter ? (
+        <>
+          <p>
+            You get an email when a new article is published, and a newsletter
+            now and then.
+          </p>
+          {/* Buttondown asks for a normal form, because it may need to show its own
+                confirmation or a check against robots. */}
+          <form
+            method="post"
+            action={`https://buttondown.com/api/emails/embed-subscribe/${newsletter}`}
+            data-subscribe
+          >
+            <label for="email">Email address</label>
+            <div class="row">
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                aria-describedby="email-error"
+              />
+              <input type="hidden" name="embed" value="1" />
+              <button type="submit">Subscribe</button>
+            </div>
+            <div id="email-error" class="error" aria-live="polite" />
+          </form>
+        </>
+      ) : (
+        <>
+          <p>
+            Email sign-up opens soon. Until then, new builds are announced on
+            YouTube.
+          </p>
+          <a href={youtube}>Follow on YouTube</a>
+        </>
+      )}
+    </div>
+  </CanopyBand>
+</Base>
+
+<script>
+  import '../scripts/subscribe';
+</script>
+
+<style>
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 640px;
+    padding-block: 72px;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--on-field-muted);
+  }
+  form {
+    margin-top: 4px;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #email {
+    flex: 1 1 280px;
+    min-width: 0;
+    height: 50px;
+    padding: 0 16px;
+    border: 1px solid var(--on-field-muted);
+    background: #0a2a21;
+    color: var(--on-field);
+    font-size: 18px;
+  }
+  #email[aria-invalid='true'] {
+    border-color: var(--on-field-link);
+  }
+  button {
+    height: 50px;
+    padding: 0 28px;
+    border: 0;
+    background: var(--on-field-accent);
+    color: #10201a;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .error {
+    min-height: 26px;
+    margin-top: 8px;
+    font-size: 16px;
+    color: var(--on-field-link);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    color: var(--on-field-link);
+    font-weight: 600;
+    text-decoration: underline 1px;
+    text-underline-offset: 5px;
+  }
+</style>

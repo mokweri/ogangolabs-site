@@ -140,8 +140,10 @@ The core of the site, so it comes before the lists.
 
 ### Milestone 5: Home, About, Subscribe
 
-- Hero in both states, statement, five latest articles, optional announcement strip.
-- About and the Buttondown form, including error and success states.
+- [x] Hero in both states, statement, five latest articles, optional announcement strip.
+- [x] About and the Buttondown form, including error and success states.
+- [ ] Obed adds the story, portrait, contact email and Buttondown username under Site settings in the live Studio.
+- After a reader presses Subscribe, Buttondown shows its own page to confirm. Its documentation asks for a normal form, because it may need to show a check against robots.
 - **Check:** home works with zero, one and many articles. A test address reaches Buttondown.
 
 ### Milestone 6: Services and sharing

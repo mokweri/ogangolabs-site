@@ -67,12 +67,15 @@ export const articlesQuery = defineQuery(`
 `);
 
 export const siteSettingsQuery = defineQuery(`
-  *[_id == "siteSettings"][0] {
+  *[_type == "siteSettings" && _id == "siteSettings"][0] {
     announcement,
     github,
     youtube,
     linkedin,
-    contactEmail
+    contactEmail,
+    newsletter,
+    portrait,
+    story
   }
 `);
 
