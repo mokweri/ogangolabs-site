@@ -10,11 +10,12 @@ How the Ogango Labs website is set up, how to repeat it on a new computer, and t
 
 So to update the live site, you push to `main`. There is no server to look after.
 
-| What               | Where                                      |
-| ------------------ | ------------------------------------------ |
-| Live site          | https://ogangolabs.netlify.app             |
-| Code               | https://github.com/mokweri/ogangolabs-site |
-| Builds and hosting | https://app.netlify.com                    |
+| What                     | Where                                         |
+| ------------------------ | --------------------------------------------- |
+| Live site                | https://ogangolabs.netlify.app                |
+| Code                     | https://github.com/mokweri/ogangolabs-site    |
+| Builds and hosting       | https://app.netlify.com                       |
+| Content and its settings | https://www.sanity.io/manage/project/9oe68f3f |
 
 ## Everyday commands
 
@@ -29,6 +30,10 @@ cd ~/Documents/projects/web-projects/ogangolabs-site
 | See the site on your computer | `npm run dev`, then open http://localhost:4321. Press Ctrl+C to stop. |
 | Check that nothing is broken  | `npm test`                                                            |
 | Tidy the formatting           | `npm run format`                                                      |
+| Restore the sample articles   | `npm run seed`                                                        |
+| Update the content types      | `npm run types`, after changing anything in `sanity/schemas`          |
+
+Writing articles is explained in the [writing guide](WRITING.md).
 
 ### Put a change online
 
@@ -109,6 +114,14 @@ You should see "2 passed" (more as the site grows).
 
 The first time you push, GitHub must know it is you. The easiest way is to open the folder in VS Code, press **Push** in the Source Control panel, and approve the sign-in in your browser.
 
+**8. Sign in to Sanity**
+
+This is needed only for `npm run seed`. Choose the sign-in method you used to create your Sanity account.
+
+```bash
+npx sanity login
+```
+
 Netlify is already connected to GitHub, so it needs nothing on a new computer.
 
 ## If something goes wrong
@@ -149,6 +162,7 @@ npm ci
 | `.nvmrc`                              | Says which Node.js version to use (24)                                                                        |
 | `astro.config.mjs`                    | Settings for Astro, the tool that builds the site                                                             |
 | `netlify.toml`                        | Tells Netlify how to build the site                                                                           |
+| `sanity.config.ts`, `sanity.cli.ts`   | Settings for the Studio, where articles are written. The forms are in `sanity/schemas`.                       |
 | `tsconfig.json`                       | Settings for the code checker. TypeScript stays on version 6, because Astro's checker does not support 7 yet. |
 | `playwright.config.ts`                | Settings for the tests, which run at desktop and phone sizes                                                  |
 | `.prettierrc.json`, `.prettierignore` | Formatting rules, and the files to leave alone                                                                |

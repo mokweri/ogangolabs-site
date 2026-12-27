@@ -12,3 +12,4 @@ src/assets/art/
 src/assets/brand/
 src/styles/ogango.css
 public/
+src/lib/sanity/types.ts

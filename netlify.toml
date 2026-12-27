@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # Real content. Everywhere else the site uses the 'development' dataset.
+  PUBLIC_SANITY_DATASET = "production"
+
+[[headers]]
+  for = "/studio/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

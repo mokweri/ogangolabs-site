@@ -19,6 +19,8 @@ The specification still lists older colours, older typefaces and an open palette
 | 3   | How is a series article titled in lists? The design shows "TileCNN, part 2: a tiling strategy" in lists, but "A tiling strategy" on the article page. | Store the short title. Build the list title from series, part number and title, and keep the capital letter: "TileCNN, part 2: A tiling strategy". | Milestone 2 |
 | 4   | Articles per page? The sample shows 5 of 6.                                                                                                           | 10                                                                                                                                                 | Milestone 4 |
 
+Obed agreed to the recommendations for 1 and 3 on 27 December 2026.
+
 ### Decision 1: publishing and Netlify's credits
 
 The specification asks for a static site, a free host, and changes that are live immediately. Those three conflict:
@@ -93,7 +95,7 @@ ogangolabs-site/
 └── tests/                     Screenshot, behaviour and accessibility tests
 ```
 
-The root also holds the configuration files. `sanity.config.ts` and `.env.example` join them in Milestone 2.
+The root also holds the configuration files. No settings need to be kept in a private file so far.
 
 ## Phase 1: Launch
 
@@ -114,8 +116,9 @@ The root also holds the configuration files. `sanity.config.ts` and `.env.exampl
 
 ### Milestone 2: Content model
 
-- Sanity project, schemas, validation (summary and key result required) and Studio at `/studio`.
-- Typed queries. Sample content in a separate `development` dataset, so it cannot reach production.
+- [x] Sanity project, schemas, validation (summary and key result required) and Studio at `/studio`.
+- [x] Typed queries. Sample content in a separate `development` dataset, so it cannot reach production.
+- [ ] Obed writes and publishes a practice article, following [WRITING.md](WRITING.md).
 - **Check:** a complete article can be written in the Studio without touching code, and an incomplete one cannot be published.
 
 ### Milestone 3: Article page
