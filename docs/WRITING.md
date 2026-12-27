@@ -1,6 +1,6 @@
 # Writing guide
 
-Articles are written in the Studio, a set of forms in your browser. You never need to touch code.
+Articles are written in the Studio, a set of forms in your browser. You never need to touch code. How the content is organised and backed up is in the [Sanity guide](SANITY.md).
 
 ## Two places to write
 

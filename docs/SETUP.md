@@ -31,9 +31,10 @@ cd ~/Documents/projects/web-projects/ogangolabs-site
 | Check that nothing is broken  | `npm test`                                                            |
 | Tidy the formatting           | `npm run format`                                                      |
 | Restore the sample articles   | `npm run seed`                                                        |
+| Check the code for mistakes   | `npm run check`                                                       |
 | Update the content types      | `npm run types`, after changing anything in `sanity/schemas`          |
 
-Writing articles is explained in the [writing guide](WRITING.md).
+Writing articles is explained in the [writing guide](WRITING.md). How content is stored, and how to back it up, is in the [Sanity guide](SANITY.md).
 
 ### Put a change online
 
