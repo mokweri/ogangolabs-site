@@ -6,7 +6,7 @@ const full = '/articles/a-tiling-strategy-for-the-accelerator';
 const plain = '/articles/recovering-a-failing-petalinux-sd-card';
 
 test.beforeEach(({ page }) =>
-  page.route(/youtube/, (route) => route.fulfill({ body: 'player' })),
+  page.route(/youtube|giscus\.app/, (route) => route.fulfill({ body: '' })),
 );
 
 for (const path of [full, plain]) {

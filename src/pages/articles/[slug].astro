@@ -2,6 +2,7 @@
 import { sanityClient } from 'sanity:client';
 import ArticleBody from '../../components/article/ArticleBody.astro';
 import ArticleHeader from '../../components/article/ArticleHeader.astro';
+import Comments from '../../components/article/Comments.astro';
 import Contents from '../../components/article/Contents.astro';
 import Downloads from '../../components/article/Downloads.astro';
 import SeriesNav from '../../components/article/SeriesNav.astro';
@@ -57,6 +58,7 @@ const { series, partNumber, video, downloads } = article;
             series && partNumber && partNumber < series.plannedParts,
           )}
         />
+        <Comments slug={article.slug} />
       </div>
     </div>
   </div>

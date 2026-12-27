@@ -1,0 +1,67 @@
+---
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const repository = 'mokweri/ogangolabs-site';
+const theme = (name: string) =>
+  new URL(`/comments/${name}.css`, Astro.site).href;
+---
+
+<section
+  aria-labelledby="comments"
+  data-comments
+  data-page={`/articles/${slug}`}
+  data-address={new URL(`/articles/${slug}`, Astro.site).href}
+  data-repo={repository}
+  data-light={theme('light')}
+  data-dark={theme('dark')}
+>
+  <h2 id="comments">Comments</h2>
+  <p>
+    Comments live in{' '}
+    <a href={`https://github.com/${repository}/discussions`}>
+      GitHub Discussions
+    </a>
+    . Sign in with GitHub to ask a question or point out a mistake.
+  </p>
+  {/* Giscus puts its frame here. The id lets it return readers here after signing in. */}
+  <div class="giscus" id="comment-box"></div>
+</section>
+
+<script>
+  import '../../scripts/comments';
+</script>
+
+<style>
+  section {
+    margin-top: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin-bottom: 4px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  p {
+    margin-bottom: 14px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  p a {
+    color: var(--link);
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+  }
+  .giscus {
+    scroll-margin-top: 80px;
+  }
+  .giscus :global(iframe) {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+</style>

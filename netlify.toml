@@ -11,3 +11,14 @@
   for = "/studio"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# The comments load their theme and fonts from this site into their own frame.
+[[headers]]
+  for = "/comments/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://giscus.app"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

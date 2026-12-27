@@ -150,7 +150,7 @@ The core of the site, so it comes before the lists.
 ### Milestone 6: Services and sharing
 
 - [x] RSS, sitemap, page metadata, share images. Their addresses follow the main domain set in Netlify.
-- [ ] Giscus with matching light and dark themes.
+- [x] Giscus with matching light and dark themes, built from `ogango.css`.
 - [ ] Plausible.
 - [ ] Publish trigger from Sanity. The steps are in [SANITY.md](SANITY.md#automatic-updates); Obed creates the link, then it is tested.
 - [ ] Draft preview routes with click-to-edit.

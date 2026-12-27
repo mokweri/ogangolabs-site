@@ -1,0 +1,8 @@
+{
+  "origins": ["https://ogangolabs.com", "https://ogangolabs.netlify.app"],
+  "originsRegex": [
+    "^http://localhost:[0-9]+$",
+    "^https://[a-z0-9-]+--ogangolabs\\.netlify\\.app$"
+  ],
+  "defaultCommentOrder": "oldest"
+}

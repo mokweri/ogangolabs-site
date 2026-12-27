@@ -168,6 +168,7 @@ npm ci
 | `playwright.config.ts`                | Settings for the tests, which run at desktop and phone sizes                                                  |
 | `.prettierrc.json`, `.prettierignore` | Formatting rules, and the files to leave alone                                                                |
 | `.gitignore`                          | Files that should not go to GitHub                                                                            |
+| `giscus.json`                         | The addresses that may show this repository's comments                                                        |
 
 The folders are explained in the [roadmap](ROADMAP.md#folder-structure).
 

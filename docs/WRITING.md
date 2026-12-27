@@ -50,6 +50,16 @@ Each rebuild uses 15 of the 300 free Netlify credits you get each month, and the
 - Read your article through before publishing, and make several small corrections in one go.
 - Changes to tags and boards do not start a rebuild. They appear with the next article, so publish them first.
 
+## Comments
+
+Every article has a comments section. Readers sign in with GitHub, and each article's comments are kept as one discussion in the [repository](https://github.com/mokweri/ogangolabs-site/discussions). It is created when the first reader comments or reacts.
+
+- **To be told about new comments,** open the repository on GitHub, choose **Watch**, then **Custom**, and tick **Discussions**.
+- **To reply,** use the article page or GitHub. Both show the same discussion.
+- **To hide or delete a comment, or lock a discussion,** use the menu beside it on GitHub.
+- **Do not rename these discussions.** Their title is the article's address, which is how the page finds them. For the same reason, changing an article's page address separates it from its comments.
+- **Practice articles use the same place.** A comment written on your own computer is public.
+
 ## Reset the practice content
 
 ```bash
