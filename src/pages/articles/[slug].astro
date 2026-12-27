@@ -80,6 +80,11 @@ const { series, partNumber, video, downloads } = article;
       font-size: 18px;
     }
   }
+  /* Pictures, diagrams and videos would grow taller than the screen at full width. */
+  .prose > :global(figure:has(img, iframe, [data-video], .scroll-x)) {
+    width: 100%;
+    max-width: 1000px;
+  }
   .prose > :global(h2) {
     margin-top: 16px;
     scroll-margin-top: 24px;
