@@ -34,6 +34,9 @@ const { columns, rows } = Astro.props.node;
   thead th:first-child {
     width: 40%;
   }
+  .spec :is(th, td) {
+    padding-block: 8px;
+  }
   td {
     font-variant-numeric: tabular-nums;
   }

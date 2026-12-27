@@ -127,6 +127,7 @@ The core of the site, so it comes before the lists.
 
 - [x] Canopy header, contents list, all body blocks, downloads, series links, subscribe prompt.
 - The comments section is added in Milestone 6, together with Giscus.
+- Spacing is tighter than the handoff, at Obed's request on 27 December 2026: text is 17px with 1.5 line spacing instead of 18px with 1.7.
 - **Check:** matches the light and dark screenshots. Also works with no series, no video, no downloads and unusual section names.
 
 ### Milestone 4: Lists and browsing
