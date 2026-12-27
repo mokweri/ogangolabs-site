@@ -1,0 +1,99 @@
+---
+// The page for one tag or one board.
+import Base from '../../layouts/Base.astro';
+import { choices, type ListArticle } from '../../lib/listing';
+import BoardArt from '../art/BoardArt.astro';
+import PageHeader from '../layout/PageHeader.astro';
+import LogRow from './LogRow.astro';
+
+interface Props {
+  kind: 'tags' | 'hardware';
+  item: {
+    name: string;
+    slug: string;
+    description: string | null;
+    drawing?: 'jetson' | 'pico' | 'pynq' | 'stm32' | 'zcu104' | null;
+    customDrawing?: string | null;
+  };
+  articles: ListArticle[];
+}
+
+const { kind, item, articles } = Astro.props;
+const shown = articles.filter((article) =>
+  article[kind]?.some(({ slug }) => slug === item.slug),
+);
+const text =
+  kind === 'hardware'
+    ? `Everything built here on this board. ${item.description ?? ''}`.trim()
+    : item.description;
+const rows = [
+  { label: 'Tags', path: 'tags' as const },
+  { label: 'Hardware', path: 'hardware' as const },
+];
+const hasDrawing = item.drawing || item.customDrawing;
+---
+
+<Base
+  title={item.name}
+  description={text ?? `Articles about ${item.name}.`}
+  current="tags"
+  canonical={`/${kind}/${item.slug}`}
+>
+  <PageHeader title={item.name} text={text}>
+    {hasDrawing && (
+      <div class="board art-on-field">
+        <BoardArt board={item.drawing} custom={item.customDrawing} />
+      </div>
+    )}
+  </PageHeader>
+  <section class="wrap page">
+    <nav aria-label="Tags and hardware">
+      {rows.map(({ label, path }) => (
+        <div class="filter">
+          <div>{label}</div>
+          <div class="chips">
+            {choices(articles, path).map(({ name, slug, count }) => (
+              <a
+                class="chip"
+                href={`/${path}/${slug}`}
+                aria-current={
+                  path === kind && slug === item.slug ? 'page' : undefined
+                }
+              >
+                {name} <span class="n">{count}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </nav>
+    {shown.map((article) => (
+      <LogRow article={article} />
+    ))}
+    {shown.length === 0 && <p class="none">No articles here yet.</p>}
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-block: 24px 48px;
+  }
+  .board {
+    flex: 0 1 260px;
+    min-width: 200px;
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .chip:hover {
+    border-color: var(--text);
+  }
+  .none {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+</style>

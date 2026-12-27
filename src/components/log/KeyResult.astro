@@ -1,0 +1,40 @@
+---
+interface Props {
+  result: { value: string; unit: string | null; caption: string };
+}
+
+const { value, unit, caption } = Astro.props.result;
+// Symbols such as % sit against the number, words do not.
+const isWord = unit && /^[a-zµμ]/i.test(unit);
+---
+
+<div class="value">
+  {value}
+  {unit && (
+    <span>
+      {isWord && ' '}
+      {unit}
+    </span>
+  )}
+</div>
+<div class="caption">{caption}</div>
+
+<style>
+  .value {
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  span {
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .caption {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+</style>

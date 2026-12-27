@@ -11,7 +11,12 @@ export const articleListQuery = defineQuery(`
     keyResult { value, unit, caption },
     partNumber,
     series-> { title, "slug": slug.current },
-    hardware[]-> { name, "slug": slug.current, drawing },
+    hardware[]-> {
+      name,
+      "slug": slug.current,
+      drawing,
+      "customDrawing": customDrawing.asset->url
+    },
     tags[]-> { name, "slug": slug.current }
   }
 `);
@@ -37,7 +42,7 @@ export const articlesQuery = defineQuery(`
         "slug": slug.current
       }
     },
-    hardware[]-> { name, "slug": slug.current, drawing },
+    hardware[]-> { name, "slug": slug.current },
     tags[]-> { name, "slug": slug.current },
     body[] {
       ...,
@@ -69,4 +74,44 @@ export const siteSettingsQuery = defineQuery(`
     linkedin,
     contactEmail
   }
+`);
+
+export const tagsQuery = defineQuery(`
+  *[_type == "tag"] | order(name asc) { name, "slug": slug.current, description }
+`);
+
+export const hardwareQuery = defineQuery(`
+  *[_type == "hardware"] | order(name asc) {
+    name,
+    "slug": slug.current,
+    description,
+    drawing,
+    "customDrawing": customDrawing.asset->url
+  }
+`);
+
+/** Every series with its published parts in order. */
+export const seriesQuery = defineQuery(`
+  *[_type == "series"] {
+    title,
+    "slug": slug.current,
+    description,
+    status,
+    plannedParts,
+    upcomingParts[] { partNumber, title },
+    "parts": *[_type == "article" && series._ref == ^._id] | order(partNumber asc) {
+      partNumber,
+      title,
+      "slug": slug.current,
+      publishedAt,
+      summary,
+      keyResult { value, unit, caption },
+      hardware[]-> { name }
+    }
+  }
+`);
+
+/** The text of every article, for the search on the articles page. */
+export const searchQuery = defineQuery(`
+  *[_type == "article"] { "slug": slug.current, body }
 `);

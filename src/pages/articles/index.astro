@@ -1,0 +1,146 @@
+---
+import { sanityClient } from 'sanity:client';
+import PageHeader from '../../components/layout/PageHeader.astro';
+import FilterChips from '../../components/log/FilterChips.astro';
+import LogRow from '../../components/log/LogRow.astro';
+import Base from '../../layouts/Base.astro';
+import { articleCount, choices } from '../../lib/listing';
+import { articleListQuery } from '../../lib/sanity/queries';
+
+const perPage = 10;
+const articles = await sanityClient.fetch(articleListQuery);
+const pages = Math.ceil(articles.length / perPage);
+---
+
+<Base
+  title="Articles"
+  description="Every build, newest first."
+  current="articles"
+>
+  <PageHeader title="Articles" text="Every build, newest first." />
+  <section class="wrap page" data-listing data-per-page={perPage}>
+    {articles.length > 0 && (
+      <div class="controls needs-js">
+        <div class="search">
+          <label for="q">Search the articles</label>
+          <input
+            id="q"
+            class="field"
+            type="search"
+            placeholder="Try URAM, Zephyr or dataflow"
+            autocomplete="off"
+          />
+        </div>
+        <FilterChips
+          label="Hardware"
+          group="hardware"
+          choices={choices(articles, 'hardware')}
+        />
+        <FilterChips
+          label="Tags"
+          group="tag"
+          choices={choices(articles, 'tags')}
+        />
+      </div>
+    )}
+    <p class="count" aria-live="polite" tabindex="-1" data-count>
+      {articles.length > 0
+        ? articleCount(articles.length)
+        : 'No articles here yet.'}
+    </p>
+    <ul role="list">
+      {articles.map((article, index) => (
+        <li
+          hidden={index >= perPage}
+          data-slug={article.slug}
+          data-hardware={article.hardware?.map(({ slug }) => slug).join(' ')}
+          data-tags={article.tags.map(({ slug }) => slug).join(' ')}
+        >
+          <LogRow article={article} />
+        </li>
+      ))}
+    </ul>
+    <p class="none" data-none hidden>
+      Nothing matches yet. Remove a filter or try a broader word.
+    </p>
+    <nav class="needs-js" aria-label="Pages" data-pages hidden={pages < 2}>
+      <button class="chip" type="button" data-step="-1" disabled>
+        Newer
+      </button>
+      <span data-page-label>Page 1 of {pages}</span>
+      <button class="chip" type="button" data-step="1">
+        Older
+      </button>
+    </nav>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/listing';
+</script>
+
+<style>
+  .page {
+    padding-block: 24px 48px;
+  }
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .search {
+    max-width: 560px;
+  }
+  label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .field {
+    height: 46px;
+  }
+  .field:not(:placeholder-shown) {
+    border-color: var(--text);
+  }
+  .count {
+    padding-block: 8px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  .none {
+    padding-block: 20px;
+    border-top: 1px solid var(--line);
+  }
+  nav:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+    color: var(--muted);
+  }
+  nav .chip {
+    color: var(--text);
+  }
+  nav .chip:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  /* Without JavaScript, show every article and drop the controls. */
+  @media (scripting: none) {
+    .needs-js,
+    nav.needs-js:not([hidden]) {
+      display: none;
+    }
+    li[hidden] {
+      display: block;
+    }
+  }
+</style>

@@ -81,9 +81,9 @@ ogangolabs-site/
 │   │   └── fonts/             Self-hosted woff2 files
 │   ├── components/
 │   │   ├── art/               BoardArt
-│   │   ├── layout/            SiteHeader, SiteFooter, CanopyBand, AnnouncementStrip
+│   │   ├── layout/            SiteHeader, SiteFooter, CanopyBand, PageHeader
 │   │   ├── home/              Hero, LatestArticle
-│   │   ├── log/               LogRow, KeyResult, FilterChips, Pagination
+│   │   ├── log/               LogRow, KeyResult, FilterChips, BrowsePage, SeriesStatus
 │   │   ├── article/           ArticleHeader, ArticleBody, Contents, SeriesNav, Downloads
 │   │   └── portable-text/     CodeBlock, Photo, Diagram, VideoEmbed, ResultChart, SpecTable
 │   ├── layouts/               Base page and Canopy-header page
@@ -132,8 +132,9 @@ The core of the site, so it comes before the lists.
 
 ### Milestone 4: Lists and browsing
 
-- LogRow, articles page with search, both filters, page links and URL state.
-- Tag, hardware and series pages.
+- [x] LogRow, articles page with search, both filters, page links and URL state.
+- [x] Tag, hardware and series pages.
+- Tighter than the handoff, like the article page. Filters are ordered by number of articles.
 - **Check:** filter counts, clearing, empty results and shared URLs are covered by tests. The article list is still readable with JavaScript off.
 
 ### Milestone 5: Home, About, Subscribe

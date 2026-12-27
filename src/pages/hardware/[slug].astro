@@ -1,0 +1,20 @@
+---
+import { sanityClient } from 'sanity:client';
+import BrowsePage from '../../components/log/BrowsePage.astro';
+import { articleListQuery, hardwareQuery } from '../../lib/sanity/queries';
+
+export async function getStaticPaths() {
+  const [hardware, articles] = await Promise.all([
+    sanityClient.fetch(hardwareQuery),
+    sanityClient.fetch(articleListQuery),
+  ]);
+  return hardware.map((item) => ({
+    params: { slug: item.slug },
+    props: { item, articles },
+  }));
+}
+
+const { item, articles } = Astro.props;
+---
+
+<BrowsePage kind="hardware" item={item} articles={articles} />

@@ -38,11 +38,11 @@ Publish it in the practice Studio, then open its page address on your computer, 
 
 http://localhost:4321/articles/a-tiling-strategy-for-the-accelerator
 
-That sample shows every kind of block. Reload the page after each publish.
+That sample shows every kind of block. Reload the page after each publish. Your article is also listed at http://localhost:4321/articles, and on the pages of its tags, boards and series.
 
 ## When does a real article appear on the site?
 
-Until Milestone 6, publishing does not update the live site by itself. The article appears the next time the site is built. To build it yourself, open **Deploys** in Netlify and trigger a deploy, which uses 15 credits. The lists that lead readers to articles come in Milestone 4.
+Until Milestone 6, publishing does not update the live site by itself. The article appears the next time the site is built. To build it yourself, open **Deploys** in Netlify and trigger a deploy, which uses 15 credits.
 
 ## Reset the practice content
 

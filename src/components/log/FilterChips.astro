@@ -1,0 +1,38 @@
+---
+import type { Choice } from '../../lib/listing';
+
+interface Props {
+  label: string;
+  /** The name used in the page address. */
+  group: 'hardware' | 'tag';
+  choices: Choice[];
+}
+
+const { label, group, choices } = Astro.props;
+---
+
+<div class="filter" role="group" aria-label={`Filter by ${group}`}>
+  <div>{label}</div>
+  <div class="chips">
+    {choices.map(({ name, slug, count }) => (
+      <button
+        class="chip"
+        type="button"
+        aria-pressed="false"
+        data-group={group}
+        data-value={slug}
+      >
+        {name} <span class="n">{count}</span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .chip:hover {
+    border-color: var(--text);
+  }
+  .chip:global([data-empty]) {
+    opacity: 0.55;
+  }
+</style>

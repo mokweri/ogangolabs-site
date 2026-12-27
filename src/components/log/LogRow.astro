@@ -1,0 +1,94 @@
+---
+import { formatDate } from '../../lib/format';
+import type { ListArticle } from '../../lib/listing';
+import { listTitle } from '../../lib/titles';
+import BoardArt from '../art/BoardArt.astro';
+import KeyResult from './KeyResult.astro';
+
+interface Props {
+  article: ListArticle;
+  /** The heading level that fits the page. */
+  heading?: 'h2' | 'h3';
+}
+
+const { article, heading: Heading = 'h2' } = Astro.props;
+const { slug, publishedAt, summary, hardware, tags, keyResult } = article;
+const board = hardware?.[0];
+const hasDrawing = board && (board.drawing || board.customDrawing);
+---
+
+<article class="log-row">
+  {hasDrawing ? (
+    <a class="log-art" href={`/hardware/${board.slug}`} aria-label={board.name}>
+      <BoardArt board={board.drawing} custom={board.customDrawing} />
+    </a>
+  ) : (
+    <div class="log-art" />
+  )}
+  <div class="log-body">
+    <Heading class="title">
+      <a href={`/articles/${slug}`}>{listTitle(article)}</a>
+    </Heading>
+    <p>{summary}</p>
+    <div class="meta">
+      <time datetime={publishedAt}>{formatDate(publishedAt)}</time>
+      {hardware && hardware.length > 0 && (
+        <span class="boards">
+          {hardware.map(({ name }) => name).join(', ')}
+        </span>
+      )}
+      <span>{tags.map(({ name }) => name).join(', ')}</span>
+    </div>
+  </div>
+  <div class="log-metric">
+    <KeyResult result={keyResult} />
+  </div>
+</article>
+
+<style>
+  .log-row {
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+  }
+  @container page (min-width: 860.02px) {
+    .log-row {
+      grid-template-columns: 124px minmax(0, 1fr) 208px;
+      gap: 28px;
+    }
+  }
+  .log-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+  .title a:hover {
+    text-decoration: underline 1px;
+    text-underline-offset: 4px;
+  }
+  p {
+    max-width: 68ch;
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .boards {
+    color: var(--text);
+  }
+</style>

@@ -14,9 +14,11 @@ interface Props {
   title?: string;
   description?: string;
   current?: HeaderProps['current'];
+  /** The main address of this page, if it can be reached at more than one. */
+  canonical?: string;
 }
 
-const { title, description = site.tagline, current } = Astro.props;
+const { title, description = site.tagline, current, canonical } = Astro.props;
 ---
 
 <!doctype html>
@@ -28,6 +30,9 @@ const { title, description = site.tagline, current } = Astro.props;
     <meta name="description" content={description} />
     {/* Remove at launch (Milestone 7). */}
     <meta name="robots" content="noindex" />
+    {canonical && (
+      <link rel="canonical" href={new URL(canonical, Astro.site)} />
+    )}
     <meta name="theme-color" content="#0E3A2E" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

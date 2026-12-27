@@ -1,0 +1,24 @@
+---
+// Opens on the tag with the most articles.
+import { sanityClient } from 'sanity:client';
+import PageHeader from '../../components/layout/PageHeader.astro';
+import BrowsePage from '../../components/log/BrowsePage.astro';
+import Base from '../../layouts/Base.astro';
+import { choices } from '../../lib/listing';
+import { articleListQuery, tagsQuery } from '../../lib/sanity/queries';
+
+const [tags, articles] = await Promise.all([
+  sanityClient.fetch(tagsQuery),
+  sanityClient.fetch(articleListQuery),
+]);
+const [top] = choices(articles, 'tags');
+const item = tags.find(({ slug }) => slug === top?.slug);
+---
+
+{item ? (
+  <BrowsePage kind="tags" item={item} articles={articles} />
+) : (
+  <Base title="Tags" current="tags">
+    <PageHeader title="Tags" text="No articles here yet." />
+  </Base>
+)}

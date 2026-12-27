@@ -1,0 +1,20 @@
+---
+import { sanityClient } from 'sanity:client';
+import BrowsePage from '../../components/log/BrowsePage.astro';
+import { articleListQuery, tagsQuery } from '../../lib/sanity/queries';
+
+export async function getStaticPaths() {
+  const [tags, articles] = await Promise.all([
+    sanityClient.fetch(tagsQuery),
+    sanityClient.fetch(articleListQuery),
+  ]);
+  return tags.map((item) => ({
+    params: { slug: item.slug },
+    props: { item, articles },
+  }));
+}
+
+const { item, articles } = Astro.props;
+---
+
+<BrowsePage kind="tags" item={item} articles={articles} />

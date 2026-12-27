@@ -80,10 +80,9 @@ Two more types, **Resource** and **IP core**, exist for a later phase and are hi
 
 ### Not connected yet
 
-You can fill these in now, but the site does not use them until later:
+You can fill this in now, but the site does not use it until later:
 
 - Site settings: the home and About pages come in Milestone 5. Until then, the footer links are in `src/lib/site.ts`.
-- A board's uploaded drawing. The five built-in drawings are ready to use.
 
 ## Back up your articles
 
