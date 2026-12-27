@@ -143,6 +143,7 @@ The core of the site, so it comes before the lists.
 - [x] Hero in both states, statement, five latest articles, optional announcement strip.
 - [x] About and the Buttondown form, including error and success states.
 - [ ] Obed adds the story, portrait, contact email and Buttondown username under Site settings in the live Studio.
+- The hero's fade differs from the handoff: one eased curve through sage green, slightly tilted, with fine grain. The original showed a vertical edge on wide screens. See `src/lib/fade.ts`.
 - After a reader presses Subscribe, Buttondown shows its own page to confirm. Its documentation asks for a normal form, because it may need to show a check against robots.
 - **Check:** home works with zero, one and many articles. A test address reaches Buttondown.
 

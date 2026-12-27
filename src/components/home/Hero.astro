@@ -1,5 +1,7 @@
 ---
 import art from '../../assets/art/hero.svg?raw';
+import grain from '../../assets/art/grain.png?url';
+import { easedMaskStops, easedStops } from '../../lib/fade';
 import type { ListArticle } from '../../lib/listing';
 import LatestArticle from './LatestArticle.astro';
 
@@ -9,9 +11,31 @@ interface Props {
 }
 
 const { latest } = Astro.props;
+
+// The contour lines appear along the same curve as the background, over a wide
+// area. The drawing itself has a short, straight fade.
+const drawing = art
+  .replace(
+    /(<linearGradient id="hero-fade"[^>]*>).*?(<\/linearGradient>)/s,
+    `$1${easedMaskStops()}$2`,
+  )
+  .replace(
+    /(<mask id="hero-lines"[^>]*>).*?(<\/mask>)/s,
+    '$1<rect width="640" height="760" fill="url(#hero-fade)"/><rect x="639" width="261" height="760" fill="#fff"/>$2',
+  );
+
+const [field, via, page] = ['var(--field)', 'var(--fade-via)', 'var(--bg)'];
+const phoneFade = latest
+  ? `${easedStops(field, via, page, 0, 170, 'px')}, ${easedStops(page, via, field, 170, 340, 'px')}`
+  : easedStops(field, via, page, 0, 260, 'px');
+const style = [
+  `--fade: linear-gradient(98deg, ${easedStops(field, via, page, 33, 100)})`,
+  `--fade-phone: linear-gradient(180deg, ${phoneFade})`,
+  `--grain: url(${grain})`,
+].join('; ');
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" style={style}>
   <div class="hero-id">
     <h1 id="hero-title">
       <span>Build</span> it.
@@ -34,12 +58,19 @@ const { latest } = Astro.props;
     </div>
   </div>
   <div class="hero-art">
-    <div class="hero-canvas" aria-hidden="true" set:html={art} />
+    <div class="hero-canvas" aria-hidden="true" set:html={drawing} />
     {latest && <LatestArticle article={latest} />}
   </div>
 </section>
 
 <style>
+  /* Halfway in lightness between Canopy and the page, but greener than their mix. */
+  .hero {
+    --fade-via: oklch(64% 0.095 163);
+  }
+  :global([data-theme='dark']) .hero {
+    --fade-via: oklch(26% 0.036 168);
+  }
   .hero-id {
     display: flex;
     flex-direction: column;
@@ -51,9 +82,16 @@ const { latest } = Astro.props;
   @container page (min-width: 860.02px) {
     .hero {
       min-height: clamp(540px, 36cqw, 680px);
+      background: var(--grain), var(--fade);
     }
     .hero-id {
       padding: 40px 40px 40px max(40px, calc((100cqw - 1560px) / 2));
+    }
+  }
+  @container page (max-width: 860px) {
+    .hero-art,
+    .hero-art:has(:global(.dispatch)) {
+      background: var(--grain), var(--fade-phone);
     }
   }
   h1 {
