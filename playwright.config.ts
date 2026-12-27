@@ -24,7 +24,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4329',
+    command: 'npm run build && npm run preview -- --port 4329 --ignore-lock',
     url,
     reuseExistingServer: false,
   },

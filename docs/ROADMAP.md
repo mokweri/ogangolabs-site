@@ -100,7 +100,8 @@ The root also holds the configuration files. `sanity.config.ts` and `.env.exampl
 
 - [x] Install Node 24 and start the Git repository.
 - [x] Set up Astro, TypeScript, formatting and the test runner.
-- [ ] Make the first commit, then connect GitHub and Netlify.
+- [x] Make the first commit, then connect GitHub and Netlify.
+- Setup steps and upkeep are written down in [SETUP.md](SETUP.md).
 - **Check:** an empty page builds locally and on a Netlify deploy preview.
 
 ### Milestone 1: Design base
@@ -144,6 +145,7 @@ The core of the site, so it comes before the lists.
 ### Milestone 7: Launch
 
 - Replace all sample content, then connect ogangolabs.com.
+- Remove the `noindex` tag, which hides the site from search engines until launch.
 - Run the full "Done when" list from DESIGN.md: screenshots in both themes, no sideways scroll at 360px, Lighthouse accessibility 100 on home and article.
 - **Check:** the site is live with the first real article published.
 
