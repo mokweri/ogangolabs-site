@@ -1,0 +1,12 @@
+---
+import type { NodeOf } from '../../lib/article';
+import VideoEmbed from './VideoEmbed.astro';
+
+interface Props {
+  node: NodeOf<'videoEmbed'>;
+}
+
+const { url, caption } = Astro.props.node;
+---
+
+<VideoEmbed url={url} caption={caption} />

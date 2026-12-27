@@ -84,8 +84,8 @@ ogangolabs-site/
 │   │   ├── layout/            SiteHeader, SiteFooter, CanopyBand, AnnouncementStrip
 │   │   ├── home/              Hero, LatestArticle
 │   │   ├── log/               LogRow, KeyResult, FilterChips, Pagination
-│   │   ├── article/           Contents, SeriesNav, Downloads, Comments, SubscribePrompt
-│   │   └── portable-text/     CodeBlock, Figure, VideoEmbed, ResultChart, SpecTable
+│   │   ├── article/           ArticleHeader, ArticleBody, Contents, SeriesNav, Downloads
+│   │   └── portable-text/     CodeBlock, Photo, Diagram, VideoEmbed, ResultChart, SpecTable
 │   ├── layouts/               Base page and Canopy-header page
 │   ├── lib/                   Dates, titles, filter logic, share images
 │   │   └── sanity/            Client, queries, types
@@ -125,7 +125,8 @@ The root also holds the configuration files. No settings need to be kept in a pr
 
 The core of the site, so it comes before the lists.
 
-- Canopy header, contents list, all body blocks, downloads, series links, subscribe prompt.
+- [x] Canopy header, contents list, all body blocks, downloads, series links, subscribe prompt.
+- The comments section is added in Milestone 6, together with Giscus.
 - **Check:** matches the light and dark screenshots. Also works with no series, no video, no downloads and unusual section names.
 
 ### Milestone 4: Lists and browsing

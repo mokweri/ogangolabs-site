@@ -1,0 +1,12 @@
+---
+// The other article may not be published yet. Then this is plain text.
+const { slug } = Astro.props.node.markDef;
+---
+
+{slug ? (
+  <a href={`/articles/${slug}`}>
+    <slot />
+  </a>
+) : (
+  <slot />
+)}

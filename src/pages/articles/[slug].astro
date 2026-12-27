@@ -1,0 +1,126 @@
+---
+import { sanityClient } from 'sanity:client';
+import ArticleBody from '../../components/article/ArticleBody.astro';
+import ArticleHeader from '../../components/article/ArticleHeader.astro';
+import Contents from '../../components/article/Contents.astro';
+import Downloads from '../../components/article/Downloads.astro';
+import SeriesNav from '../../components/article/SeriesNav.astro';
+import SubscribePrompt from '../../components/article/SubscribePrompt.astro';
+import VideoEmbed from '../../components/portable-text/VideoEmbed.astro';
+import Base from '../../layouts/Base.astro';
+import { withHeadingIds, type Article } from '../../lib/article';
+import { articlesQuery } from '../../lib/sanity/queries';
+import { listTitle } from '../../lib/titles';
+
+export async function getStaticPaths() {
+  const articles = await sanityClient.fetch(articlesQuery);
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { nodes, headings } = withHeadingIds(article.body);
+const { series, partNumber, video, downloads } = article;
+---
+
+<Base
+  title={listTitle(article)}
+  description={article.summary}
+  current="articles"
+>
+  <ArticleHeader article={article} />
+  <div class="wrap page">
+    <div class="article">
+      {headings.length > 1 ? (
+        <Contents headings={headings} />
+      ) : (
+        <div class="toc" />
+      )}
+      <div class="prose">
+        <ArticleBody body={nodes} />
+        {video && (
+          <VideoEmbed url={video} caption="The companion video, on YouTube." />
+        )}
+        {downloads && downloads.length > 0 && (
+          <Downloads downloads={downloads} />
+        )}
+        <SeriesNav article={article} />
+        <SubscribePrompt
+          morePartsComing={Boolean(
+            series && partNumber && partNumber < series.plannedParts,
+          )}
+        />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: 64px 96px;
+  }
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+  .prose > :global(h2) {
+    margin-top: 28px;
+    scroll-margin-top: 24px;
+    font-weight: 600;
+    font-size: 27px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .prose > :global(h3) {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .prose > :global(:first-child) {
+    margin-top: 0;
+  }
+  .prose > :global(:is(p, ul, ol, blockquote) a) {
+    color: var(--link);
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+  }
+  .prose > :global(:is(p, ul, ol, blockquote) a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  .prose > :global(:is(ul, ol)),
+  .prose :global(li > :is(ul, ol)) {
+    padding-left: 1.4em;
+  }
+  .prose > :global(:is(ul, ol) li + li),
+  .prose :global(li > :is(ul, ol)) {
+    margin-top: 8px;
+  }
+  .prose > :global(ul) ::marker {
+    color: var(--muted);
+  }
+  .prose > :global(blockquote) {
+    margin: 0;
+    padding-left: 20px;
+    border-left: 2px solid var(--line-strong);
+    color: var(--muted);
+  }
+  .prose :global(:is(h2, h3, p, li, blockquote) code) {
+    padding: 1px 5px;
+    background: var(--code);
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+</style>

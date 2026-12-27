@@ -1,23 +1,11 @@
 ---
 // The one Canopy field on a page: contour lines behind whatever is placed inside.
-import contours from '../../assets/art/contour-field.svg?raw';
+import ContourArt from '../art/ContourArt.astro';
 ---
 
 <section class="band">
-  <div class="band-art" aria-hidden="true" set:html={contours} />
+  <ContourArt />
   <div class="wrap band-in">
     <slot />
   </div>
 </section>
-
-<style>
-  .band-art {
-    color: var(--field-contour);
-  }
-  .band-art :global(svg) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>

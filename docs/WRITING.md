@@ -29,11 +29,20 @@ Your work is saved as a draft while you type. Drafts are private, but treat any 
 - **Key result:** put the number in _value_ and the unit in _unit_, for example `14` and `ms`. For `3.2×`, put everything in _value_.
 - **Series:** create the series first. In the article title, leave out the series name and part number, because lists add them: "TileCNN, part 2: A tiling strategy".
 - **Page address:** do not change it after publishing, because old links would stop working.
+- **Diagrams:** upload an SVG. To make it follow the light and dark themes, use the site's colours in it, such as `var(--text)`, `var(--muted)`, `var(--panel)`, `var(--line-strong)` and `var(--accent)`. `sanity/sample/tile-round-trip.svg` is an example.
 - **Site settings:** the announcement strip, your links and your contact email.
 
-## When does it appear on the site?
+## See a practice article
 
-Not yet: the public pages that show articles are built in Milestones 3 to 5, and publishing starts updating the site by itself in Milestone 6. Real articles you publish before then are kept safely and will appear when those pages are ready.
+Publish it in the practice Studio, then open its page address on your computer, for example:
+
+http://localhost:4321/articles/a-tiling-strategy-for-the-accelerator
+
+That sample shows every kind of block. Reload the page after each publish.
+
+## When does a real article appear on the site?
+
+Until Milestone 6, publishing does not update the live site by itself. The article appears the next time the site is built. To build it yourself, open **Deploys** in Netlify and trigger a deploy, which uses 15 credits. The lists that lead readers to articles come in Milestone 4.
 
 ## Reset the practice content
 

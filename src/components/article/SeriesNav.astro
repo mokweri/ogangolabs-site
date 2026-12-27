@@ -1,0 +1,72 @@
+---
+import { neighbours, type Article } from '../../lib/article';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { previous, next } = neighbours(article);
+---
+
+{(previous || next) && (
+  <nav aria-label={`${article.series!.title} series`}>
+    {previous && (
+      <a href={`/articles/${previous.slug}`}>
+        <span class="place">Previous, part {previous.partNumber}</span>
+        <span class="title">{previous.title}</span>
+      </a>
+    )}
+    {next?.slug && (
+      <a href={`/articles/${next.slug}`}>
+        <span class="place">Next, part {next.partNumber}</span>
+        <span class="title">{next.title}</span>
+      </a>
+    )}
+    {next && !next.slug && (
+      <div>
+        <span class="place">
+          Next, part {next.partNumber}
+          {next.title && ', not published yet'}
+        </span>
+        <span class="title">{next.title || 'Not published yet'}</span>
+      </div>
+    )}
+  </nav>
+)}
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  a,
+  div {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+  }
+  a {
+    border-color: var(--line-strong);
+  }
+  a:hover {
+    border-color: var(--text);
+  }
+  div,
+  .place {
+    color: var(--muted);
+  }
+  .place {
+    font-size: 15px;
+  }
+  .title {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+</style>

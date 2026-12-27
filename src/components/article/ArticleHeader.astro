@@ -1,0 +1,138 @@
+---
+import type { Article } from '../../lib/article';
+import { formatDate } from '../../lib/format';
+import CanopyBand from '../layout/CanopyBand.astro';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { title, summary, publishedAt, series, partNumber, keyResult } = article;
+---
+
+<CanopyBand>
+  <div class="row">
+    <div class="words">
+      {series && partNumber && (
+        <a class="series" href={`/series/${series.slug}`}>
+          Part {partNumber} of {Math.max(series.plannedParts, partNumber)} in{' '}
+          {series.title}
+        </a>
+      )}
+      <h1 class="h1">{title}</h1>
+      <p>{summary}</p>
+      <div class="meta">
+        <time datetime={publishedAt}>{formatDate(publishedAt)}</time>
+        {article.hardware?.map(({ name, slug }) => (
+          <a class="board" href={`/hardware/${slug}`}>
+            {name}
+          </a>
+        ))}
+        {article.tags.map(({ name, slug }) => (
+          <a href={`/tags/${slug}`}>{name}</a>
+        ))}
+      </div>
+    </div>
+    <div class="result">
+      <div class:list={['value', { long: keyResult.value.length > 5 }]}>
+        {keyResult.value}
+        {keyResult.unit && <span> {keyResult.unit}</span>}
+      </div>
+      <div class="caption">{keyResult.caption}</div>
+    </div>
+  </div>
+</CanopyBand>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px 64px;
+    padding-block: 56px;
+  }
+  .words {
+    flex: 1 1 560px;
+    min-width: 0;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .series {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: fit-content;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--on-field-link);
+    text-decoration: underline 1px;
+    text-underline-offset: 4px;
+  }
+  .series:hover {
+    text-decoration-thickness: 2px;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  p {
+    max-width: 56ch;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--on-field-muted);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    font-size: 16px;
+    color: var(--on-field-muted);
+  }
+  /* A 44px touch area around each link without moving the text. */
+  .meta a {
+    position: relative;
+  }
+  .meta a::after {
+    content: '';
+    position: absolute;
+    inset: -9px -10px;
+  }
+  .meta a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .board {
+    color: var(--on-field);
+  }
+  .result {
+    flex: 0 1 260px;
+  }
+  .value {
+    font-weight: 600;
+    font-size: 104px;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--on-field-accent);
+    white-space: nowrap;
+  }
+  .value.long {
+    font-size: 60px;
+  }
+  .value span {
+    font-size: 0.42em;
+    letter-spacing: -0.02em;
+  }
+  .caption {
+    margin-top: 14px;
+    font-size: 18px;
+    color: var(--on-field);
+  }
+</style>

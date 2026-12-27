@@ -1,0 +1,78 @@
+---
+import { youtubeId } from '../../lib/youtube';
+import ContourArt from '../art/ContourArt.astro';
+import Caption from './Caption.astro';
+
+interface Props {
+  url: string;
+  caption?: string | null;
+}
+
+const { url, caption } = Astro.props;
+---
+
+<figure>
+  <div class="frame" data-video={youtubeId(url)}>
+    <button
+      type="button"
+      aria-label={caption ? `Play the video: ${caption}` : 'Play the video'}
+    >
+      <ContourArt />
+      <span class="play">
+        <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true">
+          <path d="M2 2L24 15L2 28Z" fill="currentColor"></path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <Caption>
+    {caption ?? 'Watch this step on YouTube.'} The player loads only when you
+    press play.
+    <noscript>
+      <a href={url}>Watch on YouTube</a>
+    </noscript>
+  </Caption>
+</figure>
+
+<script>
+  import '../../scripts/video';
+</script>
+
+<style>
+  .frame {
+    aspect-ratio: 16 / 9;
+  }
+  button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--field);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .play {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    background: var(--on-field-accent);
+    color: #10201a;
+  }
+  .frame :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  noscript a {
+    color: var(--link);
+    text-decoration: underline;
+  }
+</style>

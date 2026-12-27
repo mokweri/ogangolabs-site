@@ -1,0 +1,67 @@
+---
+import type { Article } from '../../lib/article';
+import { formatSize } from '../../lib/format';
+
+interface Props {
+  downloads: NonNullable<Article['downloads']>;
+}
+
+const { downloads } = Astro.props;
+---
+
+<section aria-labelledby="downloads">
+  <h2 id="downloads">Files for this build</h2>
+  <ul>
+    {downloads.map(({ url, label, kind, size }) => (
+      <li>
+        <a href={`${url}?dl=`}>
+          <span class="name">{label}</span>
+          <span class="kind">
+            {kind}, {formatSize(size ?? 0)}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    margin-top: 28px;
+    font-size: 17px;
+  }
+  h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  li {
+    border-top: 1px solid var(--line);
+  }
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px 24px;
+    min-height: 52px;
+    padding: 8px 0;
+  }
+  .name {
+    color: var(--link);
+    text-decoration: underline 1px;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+  a:hover .name {
+    text-decoration-thickness: 2px;
+  }
+  .kind {
+    color: var(--muted);
+  }
+</style>

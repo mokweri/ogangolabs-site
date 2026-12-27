@@ -1,4 +1,9 @@
-/* Additions to ogango.css, which stays as the designer delivered it. */
+/*
+ * ogango.css stays as the designer delivered it. Being in a layer, it gives way
+ * to anything set here or in a component, whatever the order or selector.
+ */
+@import './ogango.css' layer(design);
+
 html {
   color-scheme: light;
   -webkit-text-size-adjust: 100%;

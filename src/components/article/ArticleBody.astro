@@ -1,0 +1,31 @@
+---
+import { PortableText } from 'astro-portabletext';
+import type { BodyNode } from '../../lib/article';
+import ArticleLink from '../portable-text/ArticleLink.astro';
+import CodeBlock from '../portable-text/CodeBlock.astro';
+import Diagram from '../portable-text/Diagram.astro';
+import Heading from '../portable-text/Heading.astro';
+import Photo from '../portable-text/Photo.astro';
+import ResultChart from '../portable-text/ResultChart.astro';
+import SpecTable from '../portable-text/SpecTable.astro';
+import VideoNode from '../portable-text/VideoNode.astro';
+
+interface Props {
+  body: BodyNode[];
+}
+
+const components = {
+  block: { h2: Heading },
+  mark: { articleLink: ArticleLink },
+  type: {
+    code: CodeBlock,
+    diagram: Diagram,
+    figure: Photo,
+    resultChart: ResultChart,
+    specTable: SpecTable,
+    videoEmbed: VideoNode,
+  },
+};
+---
+
+<PortableText value={Astro.props.body} components={components} />

@@ -2,6 +2,7 @@
  * Fills the 'development' dataset with sample content: npm run seed
  * Running it again resets the samples. It never touches real content.
  */
+import { createReadStream, readFileSync } from 'node:fs';
 import type { IdentifiedSanityDocumentStub } from '@sanity/client';
 import { getCliClient } from 'sanity/cli';
 
@@ -28,6 +29,21 @@ const section = (title: string, text: string) => [
   block(title, 'h2'),
   block(text),
 ];
+
+const upload = async (path: string, kind: 'file' | 'image') => {
+  const { _id } = await client.assets.upload(kind, createReadStream(path), {
+    filename: path.split('/').at(-1),
+  });
+  return { _type: kind, asset: ref(_id) };
+};
+const diagramFile = await upload('sanity/sample/tile-round-trip.svg', 'file');
+const codeFile = await upload('sanity/sample/tile_loop.cpp', 'file');
+const picture = await upload(
+  'ogango-labs-brand-kit/illustrations/board-zcu104-on-mist.png',
+  'image',
+);
+const video = 'https://www.youtube.com/watch?v=1WnCvRooAjI';
+const tileLoop = readFileSync('sanity/sample/tile_loop.cpp', 'utf8');
 
 const boards = [
   [
@@ -105,6 +121,8 @@ interface Sample {
   tags: string[];
   part?: number;
   body?: object[];
+  video?: string;
+  downloads?: { label: string; kind: string; file: object }[];
 }
 
 /** Uses every kind of body block once, for building the article page. */
@@ -128,6 +146,18 @@ const fullBody = [
     ].map((cells) => ({ _type: 'row', _key: key(), cells })),
   },
   ...section(
+    'The architecture',
+    'Data leaves the board memory one tile at a time, is held close to the arithmetic for as long as it is useful, and goes back as finished output.',
+  ),
+  {
+    _type: 'diagram',
+    _key: key(),
+    file: diagramFile,
+    alt: 'Tiles are read from DDR4 memory into URAM, reused by the compute array, then written back to DDR4 memory.',
+    caption:
+      'One tile’s round trip. The highlighted block is where the time should go.',
+  },
+  ...section(
     'The build',
     'The outer loops walk the layer tile by tile. Everything inside them works only on data that is already on the chip.',
   ),
@@ -136,16 +166,16 @@ const fullBody = [
     _key: key(),
     language: 'cpp',
     filename: 'tile_loop.cpp',
-    code: `// One tile at a time: load it, compute on it, store it
-tile_row: for (int r = 0; r < ROWS; r += TR) {
-  tile_col: for (int c = 0; c < COLS; c += TC) {
-    #pragma HLS LOOP_FLATTEN off
-    load_tile(ddr_in, ifm, r, c);
-    conv_tile(ifm, weights, ofm);
-    store_tile(ofm, ddr_out, r, c);
-  }
-}`,
+    code: tileLoop,
   },
+  {
+    ...picture,
+    _type: 'figure',
+    _key: key(),
+    alt: 'Line drawing of a ZCU104 board.',
+    caption: 'A drawing standing in for a bench photo.',
+  },
+  { _type: 'videoEmbed', _key: key(), url: video },
   ...section('The results', 'Sample text and sample numbers.'),
   {
     _type: 'resultChart',
@@ -162,6 +192,74 @@ tile_row: for (int r = 0; r < ROWS; r += TR) {
   ...section('The lessons', 'Sample text.'),
 ];
 
+/** No series, video or files, unusual headings, and every kind of text. */
+const plainBody = [
+  block('Sample text that starts before any heading.'),
+  block('What broke', 'h2'),
+  {
+    ...block(''),
+    markDefs: [
+      { _type: 'link', _key: 'web', href: 'https://www.kernel.org/' },
+      {
+        _type: 'articleLink',
+        _key: 'article',
+        article: ref('article-why-the-layers-disagree'),
+      },
+    ],
+    children: (
+      [
+        ['A paragraph with '],
+        ['bold', 'strong'],
+        [', '],
+        ['italic', 'em'],
+        [', '],
+        ['fsck.ext4', 'code'],
+        [', '],
+        ['a web link', 'web'],
+        [' and '],
+        ['a link to another article', 'article'],
+        ['.'],
+      ] as [string, string?][]
+    ).map(([text, mark]) => ({
+      _type: 'span',
+      _key: key(),
+      text,
+      marks: mark ? [mark] : [],
+    })),
+  },
+  block('A smaller heading', 'h3'),
+  ...['First point', 'Second point'].map((text) => ({
+    ...block(text),
+    listItem: 'bullet',
+    level: 1,
+  })),
+  block('A quoted line of advice.', 'blockquote'),
+  block('The fix', 'h2'),
+  ...['First step', 'Second step'].map((text) => ({
+    ...block(text),
+    listItem: 'number',
+    level: 1,
+  })),
+  {
+    _type: 'code',
+    _key: key(),
+    language: 'bash',
+    code: '# Check the card before mounting it\nsudo fsck.ext4 -f /dev/mmcblk0p2',
+  },
+  {
+    _type: 'resultChart',
+    _key: key(),
+    title: 'Time to a working board',
+    unit: 'min',
+    better: 'lower',
+    bars: [
+      { label: 'New image', value: 45, highlight: false },
+      { label: 'Repaired card', value: 12.5, highlight: true },
+    ].map((bar) => ({ _type: 'bar', _key: key(), ...bar })),
+    caption: 'Sample numbers. Nothing here was measured.',
+  },
+];
+
 const samples: Sample[] = [
   {
     id: 'a-tiling-strategy-for-the-accelerator',
@@ -174,6 +272,11 @@ const samples: Sample[] = [
     tags: ['fpga', 'hls', 'cnn-accelerators'],
     part: 2,
     body: fullBody,
+    video,
+    downloads: [
+      { label: 'tile_loop.cpp', kind: 'HLS source', file: codeFile },
+      { label: 'tile-round-trip.svg', kind: 'Diagram', file: diagramFile },
+    ],
   },
   {
     id: 'one-zephyr-workspace-two-very-different-boards',
@@ -225,11 +328,23 @@ const samples: Sample[] = [
     result: ['00', 'min', 'from corrupt card to booting board'],
     boards: ['zcu104'],
     tags: ['embedded-edge', 'embedded-linux'],
+    body: plainBody,
   },
 ];
 
 const articles = samples.map(
-  ({ id, title, date, summary, result, part, body, ...rest }) => ({
+  ({
+    id,
+    title,
+    date,
+    summary,
+    result,
+    part,
+    body,
+    video,
+    downloads,
+    ...rest
+  }) => ({
     _id: `article-${id}`,
     _type: 'article',
     title,
@@ -245,6 +360,14 @@ const articles = samples.map(
     hardware: refs('hardware', rest.boards),
     tags: refs('tag', rest.tags),
     body: body ?? section('The problem', 'Sample text.'),
+    ...(video && { video }),
+    ...(downloads && {
+      downloads: downloads.map((file) => ({
+        _type: 'download',
+        _key: key(),
+        ...file,
+      })),
+    }),
     ...(part && { series: ref(series._id), partNumber: part }),
   }),
 );

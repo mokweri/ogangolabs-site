@@ -5,6 +5,9 @@ import { dataset, projectId } from './sanity/project';
 
 export default defineConfig({
   site: 'https://ogangolabs.com',
+  // Addresses without a slash at the end, such as /articles/my-build.
+  trailingSlash: 'never',
+  build: { format: 'file' },
   integrations: [
     sanity({
       projectId,

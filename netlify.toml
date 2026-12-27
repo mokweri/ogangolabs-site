@@ -8,6 +8,6 @@
   PUBLIC_SANITY_DATASET = "production"
 
 [[headers]]
-  for = "/studio/*"
+  for = "/studio"
   [headers.values]
     X-Robots-Tag = "noindex"

@@ -1,0 +1,39 @@
+---
+// Inlined, because an <img> cannot use the site's colour variables.
+import type { NodeOf } from '../../lib/article';
+import { fetchText } from '../../lib/fetch-text';
+import Caption from './Caption.astro';
+
+interface Props {
+  node: NodeOf<'diagram'>;
+}
+
+const { url, alt, caption, _key } = Astro.props.node;
+const source = await fetchText(url!);
+
+// Ids must stay unique when a page has several diagrams.
+const svg = source
+  .replace(/^[\s\S]*?(?=<svg)/, '')
+  .replace(/\bid="([^"]+)"/g, `id="${_key}-$1"`)
+  .replace(/url\(#([^)]+)\)/g, `url(#${_key}-$1)`)
+  .replace(/href="#([^"]+)"/g, `href="#${_key}-$1"`);
+---
+
+<figure>
+  <div
+    class="scroll-x"
+    tabindex="0"
+    role="img"
+    aria-label={alt}
+    set:html={svg}
+  />
+  {caption && <Caption>{caption}</Caption>}
+</figure>
+
+<style>
+  div :global(svg) {
+    display: block;
+    max-width: none;
+    font-family: var(--sans);
+  }
+</style>

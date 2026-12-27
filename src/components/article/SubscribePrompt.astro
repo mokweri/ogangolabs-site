@@ -1,0 +1,24 @@
+---
+interface Props {
+  /** Whether another part of the same series is still to come. */
+  morePartsComing: boolean;
+}
+
+const { morePartsComing } = Astro.props;
+---
+
+<p>
+  {morePartsComing
+    ? 'Want the next part when it is ready?'
+    : 'Want to know when the next build is done?'}{' '}
+  <a href="/subscribe">Get an email for new articles</a>.
+</p>
+
+<style>
+  p {
+    margin-top: 20px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+  }
+</style>

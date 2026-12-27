@@ -1,0 +1,40 @@
+---
+import type { NodeOf } from '../../lib/article';
+import { imageUrl } from '../../lib/sanity/image';
+import Caption from './Caption.astro';
+
+interface Props {
+  node: NodeOf<'figure'>;
+}
+
+const { node } = Astro.props;
+const { alt, caption, crop, dimensions } = node;
+const width =
+  (dimensions?.width ?? 1600) * (1 - (crop?.left ?? 0) - (crop?.right ?? 0));
+const height =
+  (dimensions?.height ?? 1000) * (1 - (crop?.top ?? 0) - (crop?.bottom ?? 0));
+const widths = [480, 700, 1050, 1400];
+---
+
+<figure>
+  <img
+    src={imageUrl(node, 1400)}
+    srcset={widths.map((w) => `${imageUrl(node, w)} ${w}w`).join(', ')}
+    sizes="(max-width: 740px) calc(100vw - 40px), 700px"
+    width={Math.round(width)}
+    height={Math.round(height)}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+  />
+  {caption && <Caption>{caption}</Caption>}
+</figure>
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--raised);
+  }
+</style>

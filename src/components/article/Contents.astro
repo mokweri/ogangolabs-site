@@ -1,0 +1,40 @@
+---
+import type { Heading } from '../../lib/article';
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav class="toc" aria-label="In this article">
+  <div class="label">In this article</div>
+  {headings.map(({ id, text }) => (
+    <a href={`#${id}`}>{text}</a>
+  ))}
+</nav>
+
+<style>
+  .toc {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    padding-top: 6px;
+    font-size: 16px;
+  }
+  .label {
+    margin-bottom: 8px;
+    color: var(--muted);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    border-top: 1px solid var(--line);
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

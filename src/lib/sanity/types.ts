@@ -528,9 +528,9 @@ export type ArticleListQueryResult = Array<{
 }>;
 
 // Source: src/lib/sanity/queries.ts
-// Variable: articleQuery
-// Query: *[_type == "article" && slug.current == $slug][0] {    _id,    title,    "slug": slug.current,    publishedAt,    summary,    keyResult { value, unit, caption },    partNumber,    series-> { title, "slug": slug.current, plannedParts },    hardware[]-> { name, "slug": slug.current, drawing },    tags[]-> { name, "slug": slug.current },    body[] {      ...,      _type == "block" => {        markDefs[] {          ...,          _type == "articleLink" => { "slug": article->slug.current }        }      },      _type == "figure" => { "image": asset-> { url, metadata { dimensions } } },      _type == "diagram" => { "url": file.asset->url }    },    video,    downloads[] {      _key,      label,      kind,      "url": file.asset->url,      "size": file.asset->size    }  }
-export type ArticleQueryResult = {
+// Variable: articlesQuery
+// Query: *[_type == "article"] {    _id,    title,    "slug": slug.current,    publishedAt,    summary,    keyResult { value, unit, caption },    partNumber,    series-> {      title,      "slug": slug.current,      plannedParts,      upcomingParts[] { partNumber, title },      "parts": *[_type == "article" && series._ref == ^._id] | order(partNumber asc) {        partNumber,        title,        "slug": slug.current      }    },    hardware[]-> { name, "slug": slug.current, drawing },    tags[]-> { name, "slug": slug.current },    body[] {      ...,      _type == "block" => {        markDefs[] {          ...,          _type == "articleLink" => { "slug": article->slug.current }        }      },      _type == "figure" => { "dimensions": asset->metadata.dimensions { width, height } },      _type == "diagram" => { "url": file.asset->url }    },    video,    downloads[] {      _key,      label,      kind,      "url": file.asset->url,      "size": file.asset->size    }  }
+export type ArticlesQueryResult = Array<{
   _id: string;
   title: string;
   slug: string;
@@ -546,6 +546,15 @@ export type ArticleQueryResult = {
     title: string;
     slug: string;
     plannedParts: number;
+    upcomingParts: Array<{
+      partNumber: number;
+      title: string;
+    }> | null;
+    parts: Array<{
+      partNumber: number | null;
+      title: string;
+      slug: string;
+    }>;
   } | null;
   hardware: Array<{
     name: string;
@@ -612,12 +621,10 @@ export type ArticleQueryResult = {
         crop?: SanityImageCrop;
         alt: string;
         caption?: string;
-        image: {
-          url: string;
-          metadata: {
-            dimensions: SanityImageDimensions | null;
-          } | null;
-        };
+        dimensions: {
+          width: number;
+          height: number;
+        } | null;
       }
     | {
         _key: string;
@@ -659,7 +666,7 @@ export type ArticleQueryResult = {
     url: string;
     size: number;
   }> | null;
-} | null;
+}>;
 
 // Source: src/lib/sanity/queries.ts
 // Variable: siteSettingsQuery
@@ -690,7 +697,7 @@ export type SiteSettingsQueryResult =
 declare global {
   interface SanityQueries {
     '\n  *[_type == "article"] | order(publishedAt desc) {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    summary,\n    keyResult { value, unit, caption },\n    partNumber,\n    series-> { title, "slug": slug.current },\n    hardware[]-> { name, "slug": slug.current, drawing },\n    tags[]-> { name, "slug": slug.current }\n  }\n': ArticleListQueryResult;
-    '\n  *[_type == "article" && slug.current == $slug][0] {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    summary,\n    keyResult { value, unit, caption },\n    partNumber,\n    series-> { title, "slug": slug.current, plannedParts },\n    hardware[]-> { name, "slug": slug.current, drawing },\n    tags[]-> { name, "slug": slug.current },\n    body[] {\n      ...,\n      _type == "block" => {\n        markDefs[] {\n          ...,\n          _type == "articleLink" => { "slug": article->slug.current }\n        }\n      },\n      _type == "figure" => { "image": asset-> { url, metadata { dimensions } } },\n      _type == "diagram" => { "url": file.asset->url }\n    },\n    video,\n    downloads[] {\n      _key,\n      label,\n      kind,\n      "url": file.asset->url,\n      "size": file.asset->size\n    }\n  }\n': ArticleQueryResult;
+    '\n  *[_type == "article"] {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    summary,\n    keyResult { value, unit, caption },\n    partNumber,\n    series-> {\n      title,\n      "slug": slug.current,\n      plannedParts,\n      upcomingParts[] { partNumber, title },\n      "parts": *[_type == "article" && series._ref == ^._id] | order(partNumber asc) {\n        partNumber,\n        title,\n        "slug": slug.current\n      }\n    },\n    hardware[]-> { name, "slug": slug.current, drawing },\n    tags[]-> { name, "slug": slug.current },\n    body[] {\n      ...,\n      _type == "block" => {\n        markDefs[] {\n          ...,\n          _type == "articleLink" => { "slug": article->slug.current }\n        }\n      },\n      _type == "figure" => { "dimensions": asset->metadata.dimensions { width, height } },\n      _type == "diagram" => { "url": file.asset->url }\n    },\n    video,\n    downloads[] {\n      _key,\n      label,\n      kind,\n      "url": file.asset->url,\n      "size": file.asset->size\n    }\n  }\n': ArticlesQueryResult;
     '\n  *[_id == "siteSettings"][0] {\n    announcement,\n    github,\n    youtube,\n    linkedin,\n    contactEmail\n  }\n': SiteSettingsQueryResult;
   }
 }

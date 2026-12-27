@@ -1,0 +1,40 @@
+---
+import type { NodeOf } from '../../lib/article';
+
+interface Props {
+  node: NodeOf<'specTable'>;
+}
+
+const { columns, rows } = Astro.props.node;
+---
+
+<div class="scroll-x">
+  <table class="spec">
+    <thead>
+      <tr>
+        {columns.map((column) => (
+          <th scope="col">{column}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(({ cells: [first, ...rest] }) => (
+        <tr>
+          <th scope="row">{first}</th>
+          {rest.map((cell) => (
+            <td>{cell}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  thead th:first-child {
+    width: 40%;
+  }
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

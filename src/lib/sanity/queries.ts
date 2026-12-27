@@ -16,9 +16,9 @@ export const articleListQuery = defineQuery(`
   }
 `);
 
-/** One complete article. */
-export const articleQuery = defineQuery(`
-  *[_type == "article" && slug.current == $slug][0] {
+/** Every published article in full, for building the article pages. */
+export const articlesQuery = defineQuery(`
+  *[_type == "article"] {
     _id,
     title,
     "slug": slug.current,
@@ -26,7 +26,17 @@ export const articleQuery = defineQuery(`
     summary,
     keyResult { value, unit, caption },
     partNumber,
-    series-> { title, "slug": slug.current, plannedParts },
+    series-> {
+      title,
+      "slug": slug.current,
+      plannedParts,
+      upcomingParts[] { partNumber, title },
+      "parts": *[_type == "article" && series._ref == ^._id] | order(partNumber asc) {
+        partNumber,
+        title,
+        "slug": slug.current
+      }
+    },
     hardware[]-> { name, "slug": slug.current, drawing },
     tags[]-> { name, "slug": slug.current },
     body[] {
@@ -37,7 +47,7 @@ export const articleQuery = defineQuery(`
           _type == "articleLink" => { "slug": article->slug.current }
         }
       },
-      _type == "figure" => { "image": asset-> { url, metadata { dimensions } } },
+      _type == "figure" => { "dimensions": asset->metadata.dimensions { width, height } },
       _type == "diagram" => { "url": file.asset->url }
     },
     video,

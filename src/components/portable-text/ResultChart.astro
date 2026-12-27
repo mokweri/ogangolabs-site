@@ -1,0 +1,173 @@
+---
+import type { NodeOf } from '../../lib/article';
+import { axisTicks, decimals, withUnit } from '../../lib/chart';
+import Caption from './Caption.astro';
+
+interface Props {
+  node: NodeOf<'resultChart'>;
+}
+
+const { title, unit, better, bars, caption } = Astro.props.node;
+const digits = Math.max(...bars.map(({ value }) => decimals(value)));
+// Sizes that fit on a phone, where the chart is 336px wide.
+const longest = Math.max(...bars.map(({ label }) => label.length));
+const labelWidth = Math.min(132, Math.max(84, longest * 9));
+const valueWidth =
+  10 +
+  9 *
+    Math.max(...bars.map(({ value }) => withUnit(value, unit, digits).length));
+const room = Math.min(0.6, valueWidth / (336 - labelWidth - 16));
+
+const ticks = axisTicks(Math.max(...bars.map(({ value }) => value)), room);
+const tickDigits = Math.max(...ticks.map(decimals));
+const end = ticks.at(-1)!;
+const percent = (value: number) => `${(100 * value) / end}%`;
+
+const description = `Bar chart. ${title}: ${bars
+  .map(({ label, value }) => `${label} ${withUnit(value, unit, digits)}`)
+  .join(', ')}. ${better === 'higher' ? 'Higher' : 'Lower'} is better.`;
+---
+
+<figure>
+  <div class="top">
+    <h3>{title}</h3>
+    <span class="better">
+      Better
+      <svg
+        class:list={{ left: better === 'lower' }}
+        width="22"
+        height="10"
+        viewBox="0 0 22 10"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <path d="M0 5H20M16 1L20 5L16 9"></path>
+      </svg>
+    </span>
+  </div>
+  <div
+    class="chart"
+    role="img"
+    aria-label={description}
+    style={`--label: ${labelWidth}px`}
+  >
+    <div class="grid">
+      {ticks.map((tick) => (
+        <div style={`left: ${percent(tick)}`} />
+      ))}
+    </div>
+    {bars.map(({ label, value, highlight }) => (
+      <div class:list={['row', { highlight }]}>
+        <div class="label">{label}</div>
+        <div class="track">
+          <div class="bar" style={`width: ${percent(value)}`} />
+          <div class="value">{withUnit(value, unit, digits)}</div>
+        </div>
+      </div>
+    ))}
+    <div class="axis">
+      {ticks.map((tick) => (
+        <span style={`left: ${percent(tick)}`}>
+          {withUnit(tick, unit && unit.length < 3 ? unit : '', tickDigits)}
+        </span>
+      ))}
+    </div>
+  </div>
+  <Caption>{caption}</Caption>
+</figure>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 24px;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.7;
+    letter-spacing: 0;
+  }
+  .better {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .left {
+    order: -1;
+    transform: scaleX(-1);
+  }
+  .chart {
+    position: relative;
+    padding-right: 14px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .grid {
+    position: absolute;
+    inset: 0 14px 30px calc(var(--label) + 16px);
+  }
+  .grid div {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .grid div:first-child {
+    background: var(--line-strong);
+  }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    height: 56px;
+  }
+  .label {
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bar {
+    flex: none;
+    height: 24px;
+    background: var(--bar-base);
+  }
+  .value {
+    white-space: nowrap;
+  }
+  .highlight {
+    font-weight: 600;
+  }
+  .highlight .bar {
+    background: var(--accent);
+  }
+  .axis {
+    position: relative;
+    height: 30px;
+    margin-left: calc(var(--label) + 16px);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .axis span {
+    position: absolute;
+    top: 8px;
+    width: 60px;
+    margin-left: -30px;
+    text-align: center;
+  }
+</style>
