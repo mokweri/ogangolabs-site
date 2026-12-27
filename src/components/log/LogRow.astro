@@ -52,7 +52,7 @@ const hasDrawing = board && (board.drawing || board.customDrawing);
   }
   @container page (min-width: 860.02px) {
     .log-row {
-      grid-template-columns: 124px minmax(0, 1fr) 208px;
+      grid-template-columns: clamp(124px, 8cqw, 150px) minmax(0, 1fr) 208px;
       gap: 28px;
     }
   }
@@ -75,7 +75,7 @@ const hasDrawing = board && (board.drawing || board.customDrawing);
     text-underline-offset: 4px;
   }
   p {
-    max-width: 68ch;
+    max-width: 90ch;
     font-size: 16px;
     line-height: 1.45;
     text-wrap: pretty;

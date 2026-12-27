@@ -75,6 +75,11 @@ const { series, partNumber, video, downloads } = article;
     line-height: 1.5;
     overflow-wrap: break-word;
   }
+  @container page (min-width: 1500px) {
+    .prose {
+      font-size: 18px;
+    }
+  }
   .prose > :global(h2) {
     margin-top: 16px;
     scroll-margin-top: 24px;

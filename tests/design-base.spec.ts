@@ -114,3 +114,14 @@ test.describe('without JavaScript', () => {
     ).toBeVisible();
   });
 });
+
+test('content fills most of a 1920px laptop screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/articles');
+  const list = (await page.locator('main ul').boundingBox())!;
+  expect(list.width).toBeGreaterThan(1500);
+
+  await page.goto('/articles/a-tiling-strategy-for-the-accelerator');
+  const text = (await page.locator('.prose').boundingBox())!;
+  expect(text.width).toBe(1000);
+});

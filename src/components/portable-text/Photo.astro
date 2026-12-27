@@ -13,14 +13,14 @@ const width =
   (dimensions?.width ?? 1600) * (1 - (crop?.left ?? 0) - (crop?.right ?? 0));
 const height =
   (dimensions?.height ?? 1000) * (1 - (crop?.top ?? 0) - (crop?.bottom ?? 0));
-const widths = [480, 700, 1050, 1400];
+const widths = [480, 700, 1000, 1400, 2000];
 ---
 
 <figure>
   <img
     src={imageUrl(node, 1400)}
     srcset={widths.map((w) => `${imageUrl(node, w)} ${w}w`).join(', ')}
-    sizes="(max-width: 740px) calc(100vw - 40px), 700px"
+    sizes="(max-width: 1100px) calc(100vw - 40px), 1000px"
     width={Math.round(width)}
     height={Math.round(height)}
     alt={alt}

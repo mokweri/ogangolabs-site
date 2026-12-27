@@ -17,6 +17,10 @@ const svg = source
   .replace(/\bid="([^"]+)"/g, `id="${_key}-$1"`)
   .replace(/url\(#([^)]+)\)/g, `url(#${_key}-$1)`)
   .replace(/href="#([^"]+)"/g, `href="#${_key}-$1"`);
+
+// Grows with the page, but scrolls on phones instead of becoming unreadable.
+const naturalWidth =
+  svg.match(/<svg[^>]*?\bwidth="([\d.]+)(?:px)?"/)?.[1] ?? 600;
 ---
 
 <figure>
@@ -25,6 +29,7 @@ const svg = source
     tabindex="0"
     role="img"
     aria-label={alt}
+    style={`--natural: ${naturalWidth}px`}
     set:html={svg}
   />
   {caption && <Caption>{caption}</Caption>}
@@ -33,7 +38,9 @@ const svg = source
 <style>
   div :global(svg) {
     display: block;
-    max-width: none;
+    width: 100%;
+    min-width: var(--natural);
+    height: auto;
     font-family: var(--sans);
   }
 </style>

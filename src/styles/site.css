@@ -36,3 +36,26 @@ body {
   --art-dark: #08231b;
   --art-trace: #5e9a7f;
 }
+
+/*
+ * Wider than the design handoff, which was drawn for 1440px screens and left
+ * large empty margins on a 1920px laptop.
+ */
+@container page (min-width: 860.02px) {
+  .wrap {
+    max-width: 1640px;
+    padding-inline: 40px;
+  }
+}
+.article {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container page (min-width: 1100.02px) {
+  .article {
+    grid-template-columns: clamp(200px, 15cqw, 280px) minmax(0, 1000px);
+    gap: clamp(40px, 4cqw, 72px);
+  }
+}
+.wide {
+  margin-right: 0;
+}
