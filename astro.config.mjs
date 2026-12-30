@@ -20,7 +20,10 @@ export default defineConfig({
     }),
     // Needed by the Studio only. Public pages must not load it.
     react(),
-    // /tags repeats the page of the most used tag.
-    sitemap({ filter: (page) => !/\/(studio|tags)$/.test(page) }),
+    // /tags repeats the page of the most used tag. The last two follow a sign-up.
+    sitemap({
+      filter: (page) =>
+        !/\/(studio|tags|check-your-inbox|subscribed)$/.test(page),
+    }),
   ],
 });

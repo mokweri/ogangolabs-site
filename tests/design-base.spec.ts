@@ -1,7 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const pages = ['/', '/about', '/subscribe', '/does-not-exist'];
+const pages = [
+  '/',
+  '/about',
+  '/subscribe',
+  '/check-your-inbox',
+  '/subscribed',
+  '/does-not-exist',
+];
 
 const useDarkTheme = (page: Page) =>
   page.addInitScript(() => localStorage.setItem('theme', 'dark'));

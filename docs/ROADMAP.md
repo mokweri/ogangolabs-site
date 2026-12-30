@@ -16,7 +16,7 @@ Updated 30 December 2026. **The site is live at [ogangolabs.com](https://ogangol
 
 4. [ ] Write the About story and add a contact email under Site settings.
 5. [ ] Write and publish one article in the Studio without help, following [WRITING.md](WRITING.md).
-6. [ ] Add the site to Google Search Console.
+6. [x] Add the site to Google Search Console.
 7. [ ] Publish the first video, or soften the lines on About that promise videos. No article has one yet.
 
 **Can wait**
@@ -168,7 +168,7 @@ The core of the site, so it comes before the lists.
 - [ ] Obed adds the story, contact email and Buttondown username there.
 - About differs from the handoff, at Obed's request on 30 December 2026: an upright portrait with the introduction beside it, and the promises across the full width. A short paragraph on the PhD and the lab shows until the story is written.
 - The hero's fade differs from the handoff: one eased curve through sage green, slightly tilted, with fine grain. The original showed a vertical edge on wide screens. See `src/lib/fade.ts`.
-- After a reader presses Subscribe, Buttondown shows its own page to confirm. Its documentation asks for a normal form, because it may need to show a check against robots.
+- After a reader presses Subscribe, Buttondown sends them on to `/check-your-inbox`, and to `/subscribed` once they confirm. Both addresses are set in Buttondown, not here. Its documentation asks for a normal form, because it may need to show a check against robots.
 - **Check:** home works with zero, one and many articles. A test address reaches Buttondown.
 
 ### Milestone 6: Services and sharing

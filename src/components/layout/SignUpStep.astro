@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import CanopyBand from './CanopyBand.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+{/* The pages Buttondown sends readers to. They make no sense in search results. */}
+<Base title={title} shareable={false}>
+  <CanopyBand>
+    <div class="box">
+      <h1 class="h1">{title}</h1>
+      <slot />
+    </div>
+  </CanopyBand>
+</Base>
+
+<style>
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 640px;
+    padding-block: 72px;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .box > :global(p) {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--on-field-muted);
+  }
+  .box > :global(a) {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    color: var(--on-field-link);
+    font-weight: 600;
+    text-decoration: underline 1px;
+    text-underline-offset: 5px;
+  }
+</style>

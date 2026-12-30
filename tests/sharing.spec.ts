@@ -79,6 +79,8 @@ test('the sitemap leaves out the Studio', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).toContain(article);
   expect(sitemap).not.toContain('studio');
+  expect(sitemap).not.toContain('check-your-inbox');
+  expect(sitemap).not.toContain('subscribed');
 });
 
 test('the key result is fully inside the share image', async ({ request }) => {
@@ -100,14 +102,20 @@ test('the key result is fully inside the share image', async ({ request }) => {
   expect(rows.at(-1)!).toBeLessThan(560);
 });
 
-test('search engines may list pages, but not the 404 page', async ({
+test('search engines may list pages, but not the 404 or sign-up pages', async ({
   page,
 }) => {
   await page.goto(article);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-  await page.goto('/does-not-exist');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-    'content',
-    'noindex',
-  );
+  for (const hidden of [
+    '/does-not-exist',
+    '/check-your-inbox',
+    '/subscribed',
+  ]) {
+    await page.goto(hidden);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex',
+    );
+  }
 });
