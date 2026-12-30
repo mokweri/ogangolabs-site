@@ -27,6 +27,19 @@ test('About shows the portrait, story and email from the Studio', async ({
   await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
 });
 
+test('About keeps the portrait and the words together', async ({ page }) => {
+  await page.goto('/about');
+  const photo = (await page.getByAltText('Obed').boundingBox())!;
+  const words = (await page
+    .getByRole('heading', { name: 'I’m Obed.' })
+    .boundingBox())!;
+  const beside = words.x - (photo.x + photo.width);
+  const below = words.y - (photo.y + photo.height);
+  const gap = beside > 0 ? beside : below;
+  expect(gap).toBeGreaterThan(0);
+  expect(gap).toBeLessThanOrEqual(60);
+});
+
 test.describe('subscribing', () => {
   const endpoint = /buttondown\.com\/api\/emails\/embed-subscribe\//;
 

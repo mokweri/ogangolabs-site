@@ -85,7 +85,8 @@ Everything here is optional. The site adapts to what is filled in.
 | Field                     | While it is empty                                                            |
 | ------------------------- | ---------------------------------------------------------------------------- |
 | Announcement              | The strip above the home page is hidden                                      |
-| Portrait and your story   | They are left out of the About page                                          |
+| Portrait                  | It is left out of the About page                                             |
+| Your story                | About shows a short paragraph on your PhD and the lab instead                |
 | Contact email             | About links to your LinkedIn instead. The address is public once filled in.  |
 | GitHub, YouTube, LinkedIn | The addresses in `src/lib/site.ts` are used                                  |
 | Buttondown username       | The Subscribe page says that sign-up opens soon, instead of showing the form |

@@ -57,7 +57,7 @@ export const siteSettings = defineType({
       type: 'array',
       group: 'about',
       description:
-        'Two or three paragraphs: how you got from Ogango to FPGA work, and why you started the lab. Left out of the page while empty.',
+        'Two or three paragraphs: how you got from Ogango to FPGA work, and why you started the lab. Replaces the short paragraph about your PhD and the lab.',
       of: [
         defineArrayMember({
           type: 'block',
