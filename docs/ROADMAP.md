@@ -2,6 +2,28 @@
 
 Prepared 24 December 2026. This covers Phase 1 (Launch) of the specification in detail, and Phases 2 and 3 in outline. There are no dates: each milestone ends when its check passes.
 
+## Where things stand
+
+Updated 30 December 2026. **The site is live at [ogangolabs.com](https://ogangolabs.com) and open to search engines**, with seven articles in the DeepTile series. Milestones 0 to 4 are built, and what is left is listed here.
+
+**Before sharing the site widely**
+
+1. [ ] Create the Buttondown newsletter and add its username under Site settings. Then send a test address through the form. Until then, Subscribe says that sign-up opens soon.
+2. [ ] Settle [Decision 2](#decisions-needed): check the Netlify credits left and decide whether to pay for hosting.
+3. [ ] Make a first backup of the articles, following [SANITY.md](SANITY.md).
+
+**Soon after**
+
+4. [ ] Write the About story and add a contact email under Site settings.
+5. [ ] Write and publish one article in the Studio without help, following [WRITING.md](WRITING.md).
+6. [ ] Add the site to Google Search Console.
+7. [ ] Publish the first video, or soften the lines on About that promise videos. No article has one yet.
+
+**Can wait**
+
+8. [ ] Plausible, for visitor numbers. About $9 a month.
+9. [ ] Draft previews with click-to-edit.
+
 ## Sources, in order of authority
 
 1. Visual questions: [DESIGN.md](../ogango-labs-design-handoff/DESIGN.md), with `reference/` for sizes and `screens/` for the target look.
@@ -118,7 +140,7 @@ The root also holds the configuration files. No settings need to be kept in a pr
 
 - [x] Sanity project, schemas, validation (summary and key result required) and Studio at `/studio`.
 - [x] Typed queries. Sample content in a separate `development` dataset, so it cannot reach production.
-- [ ] Obed writes and publishes a practice article, following [WRITING.md](WRITING.md).
+- [ ] Obed writes and publishes an article in the Studio, following [WRITING.md](WRITING.md). The first seven were prepared outside the Studio and imported.
 - **Check:** a complete article can be written in the Studio without touching code, and an incomplete one cannot be published.
 
 ### Milestone 3: Article page
@@ -142,7 +164,9 @@ The core of the site, so it comes before the lists.
 
 - [x] Hero in both states, statement, five latest articles, optional announcement strip.
 - [x] About and the Buttondown form, including error and success states.
-- [ ] Obed adds the story, portrait, contact email and Buttondown username under Site settings in the live Studio.
+- [x] Obed adds the portrait under Site settings in the live Studio.
+- [ ] Obed adds the story, contact email and Buttondown username there.
+- About differs from the handoff, at Obed's request on 30 December 2026: an upright portrait with the introduction beside it, and the promises across the full width. A short paragraph on the PhD and the lab shows until the story is written.
 - The hero's fade differs from the handoff: one eased curve through sage green, slightly tilted, with fine grain. The original showed a vertical edge on wide screens. See `src/lib/fade.ts`.
 - After a reader presses Subscribe, Buttondown shows its own page to confirm. Its documentation asks for a normal form, because it may need to show a check against robots.
 - **Check:** home works with zero, one and many articles. A test address reaches Buttondown.
@@ -159,21 +183,21 @@ The core of the site, so it comes before the lists.
 ### Milestone 7: Launch
 
 - [x] Connect ogangolabs.com.
-- Replace all sample content.
+- [x] Replace all sample content. The samples exist only in the `development` dataset.
 - [x] Remove the `noindex` tag, which hid the site from search engines until launch.
 - [x] Publish the first articles: the DeepTile series, 30 December 2026.
-- Run the full "Done when" list from DESIGN.md: screenshots in both themes, no sideways scroll at 360px, Lighthouse accessibility 100 on home and article.
+- [x] Lighthouse on home and article, 30 December 2026: accessibility, best practices and SEO 100 on both, performance 95 and 98.
+- [x] No sideways scroll at 360px on any of the 17 public pages.
+- [ ] Go through the rest of the "Done when" list in DESIGN.md: every page against its screenshot in both themes, allowing for the changes Obed asked for.
 - **Check:** the site is live with the first real article published.
 
 Milestones 3, 4 and 5 depend on 1 and 2.
 
-## What only Obed can provide
+## What only Obed can still provide
 
-- Accounts: GitHub, Sanity, Netlify, Buttondown, Plausible, and access to the domain's DNS
-- A public GitHub repository with Discussions enabled, for comments
-- Real GitHub, YouTube and LinkedIn addresses, and a contact email
-- The About story, portrait and bench photographs
-- One finished article with a measured key result. This is likely to decide the launch date, so it is worth starting now.
+- Accounts: Buttondown, and Plausible if wanted
+- A contact email
+- The About story and bench photographs
 - Approval of the new interface copy
 
 ## Monthly cost at launch
