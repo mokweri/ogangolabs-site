@@ -8,9 +8,9 @@ Updated 30 December 2026. **The site is live at [ogangolabs.com](https://ogangol
 
 **Before sharing the site widely**
 
-1. [ ] Create the Buttondown newsletter and add its username under Site settings. Then send a test address through the form. Until then, Subscribe says that sign-up opens soon.
-2. [ ] Settle [Decision 2](#decisions-needed): check the Netlify credits left and decide whether to pay for hosting.
-3. [ ] Make a first backup of the articles, following [SANITY.md](SANITY.md).
+1. [x] Connect the Buttondown newsletter. A test sign-up went through on 30 December 2026. Emails about new articles are written by hand for now: sending them from the RSS feed needs the Basic plan, about $9 a month.
+2. [x] Settle [Decision 2](#decisions-needed): Obed's Netlify account is not on credit-based pricing, so credits are not a concern for now.
+3. [x] Make a first backup of the articles, 30 December 2026. Repeat after each new article, following [SANITY.md](SANITY.md).
 
 **Soon after**
 
@@ -42,6 +42,8 @@ The specification still lists older colours, older typefaces and an open palette
 | 4   | Articles per page? The sample shows 5 of 6.                                                                                                           | 10                                                                                                                                                 | Milestone 4 |
 
 Obed agreed to the recommendations for 1 and 3 on 27 December 2026.
+
+On 30 December 2026 Obed confirmed that the Netlify account is not on credit-based pricing. The credit figures under Decision 1 do not apply to it.
 
 ### Decision 1: publishing and Netlify's credits
 
@@ -165,7 +167,8 @@ The core of the site, so it comes before the lists.
 - [x] Hero in both states, statement, five latest articles, optional announcement strip.
 - [x] About and the Buttondown form, including error and success states.
 - [x] Obed adds the portrait under Site settings in the live Studio.
-- [ ] Obed adds the story, contact email and Buttondown username there.
+- [x] Obed adds the Buttondown username there.
+- [ ] Obed adds the story and contact email there.
 - About differs from the handoff, at Obed's request on 30 December 2026: an upright portrait with the introduction beside it, and the promises across the full width. A short paragraph on the PhD and the lab shows until the story is written.
 - The hero's fade differs from the handoff: one eased curve through sage green, slightly tilted, with fine grain. The original showed a vertical edge on wide screens. See `src/lib/fade.ts`.
 - After a reader presses Subscribe, Buttondown sends them on to `/check-your-inbox`, and to `/subscribed` once they confirm. Both addresses are set in Buttondown, not here. Its documentation asks for a normal form, because it may need to show a check against robots.
@@ -195,20 +198,20 @@ Milestones 3, 4 and 5 depend on 1 and 2.
 
 ## What only Obed can still provide
 
-- Accounts: Buttondown, and Plausible if wanted
+- A Plausible account, if wanted
 - A contact email
 - The About story and bench photographs
 - Approval of the new interface copy
 
 ## Monthly cost at launch
 
-| Service    | Expected | Note                                                                    |
-| ---------- | -------- | ----------------------------------------------------------------------- |
-| Sanity     | $0       | The free plan allows public datasets only                               |
-| Netlify    | $0       | See Decision 1                                                          |
-| Giscus     | $0       |                                                                         |
-| Buttondown | $0       | First 100 subscribers. Confirm whether the free plan can email from RSS |
-| Plausible  | About $9 | Up to 10,000 page views, from third-party sources. Confirm at sign-up   |
+| Service    | Expected | Note                                                                  |
+| ---------- | -------- | --------------------------------------------------------------------- |
+| Sanity     | $0       | The free plan allows public datasets only                             |
+| Netlify    | $0       | See Decision 1                                                        |
+| Giscus     | $0       |                                                                       |
+| Buttondown | $0       | First 100 subscribers. Emailing from RSS needs Basic, about $9        |
+| Plausible  | About $9 | Up to 10,000 page views, from third-party sources. Confirm at sign-up |
 
 ## Later phases
 
