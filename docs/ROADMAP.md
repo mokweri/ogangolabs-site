@@ -152,7 +152,7 @@ The core of the site, so it comes before the lists.
 - [x] RSS, sitemap, page metadata, share images. Their addresses follow the main domain set in Netlify.
 - [x] Giscus with matching light and dark themes, built from `ogango.css`.
 - [ ] Plausible.
-- [ ] Publish trigger from Sanity. The steps are in [SANITY.md](SANITY.md#automatic-updates); Obed creates the link, then it is tested.
+- [x] Publish trigger from Sanity. The steps are in [SANITY.md](SANITY.md#automatic-updates).
 - [ ] Draft preview routes with click-to-edit.
 - **Check:** publishing in the Studio updates the site, drafts never appear publicly, and a shared link shows the right image.
 

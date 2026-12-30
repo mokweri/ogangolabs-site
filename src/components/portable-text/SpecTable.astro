@@ -8,7 +8,13 @@ interface Props {
 const { columns, rows } = Astro.props.node;
 ---
 
-<div class="scroll-x">
+{/* Focusable, so a table wider than a phone can be scrolled by keyboard. */}
+<div
+  class="scroll-x"
+  tabindex="0"
+  role="group"
+  aria-label={`Table: ${columns.join(', ')}`}
+>
   <table class="spec">
     <thead>
       <tr>

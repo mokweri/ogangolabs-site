@@ -9,7 +9,7 @@ import SeriesNav from '../../components/article/SeriesNav.astro';
 import SubscribePrompt from '../../components/article/SubscribePrompt.astro';
 import VideoEmbed from '../../components/portable-text/VideoEmbed.astro';
 import Base from '../../layouts/Base.astro';
-import { withHeadingIds, type Article } from '../../lib/article';
+import { neighbours, withHeadingIds, type Article } from '../../lib/article';
 import { articlesQuery } from '../../lib/sanity/queries';
 import { listTitle } from '../../lib/titles';
 
@@ -55,7 +55,10 @@ const { series, partNumber, video, downloads } = article;
         <SeriesNav article={article} />
         <SubscribePrompt
           morePartsComing={Boolean(
-            series && partNumber && partNumber < series.plannedParts,
+            series &&
+            partNumber &&
+            !neighbours(article).next?.slug &&
+            partNumber < series.plannedParts,
           )}
         />
         <Comments slug={article.slug} />
