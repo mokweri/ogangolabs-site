@@ -46,8 +46,7 @@ const fullTitle = title ? `${title} | ${site.name}` : site.name;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {/* Remove at launch (Milestone 7). */}
-    <meta name="robots" content="noindex" />
+    {!shareable && <meta name="robots" content="noindex" />}
     {shareable && (
       <>
         <link rel="canonical" href={address} />

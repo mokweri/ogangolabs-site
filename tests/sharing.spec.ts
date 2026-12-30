@@ -99,3 +99,15 @@ test('the key result is fully inside the share image', async ({ request }) => {
   expect(rows.length).toBeGreaterThan(2000);
   expect(rows.at(-1)!).toBeLessThan(560);
 });
+
+test('search engines may list pages, but not the 404 page', async ({
+  page,
+}) => {
+  await page.goto(article);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await page.goto('/does-not-exist');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex',
+  );
+});

@@ -160,7 +160,8 @@ The core of the site, so it comes before the lists.
 
 - [x] Connect ogangolabs.com.
 - Replace all sample content.
-- Remove the `noindex` tag, which hides the site from search engines until launch.
+- [x] Remove the `noindex` tag, which hid the site from search engines until launch.
+- [x] Publish the first articles: the DeepTile series, 30 December 2026.
 - Run the full "Done when" list from DESIGN.md: screenshots in both themes, no sideways scroll at 360px, Lighthouse accessibility 100 on home and article.
 - **Check:** the site is live with the first real article published.
 
